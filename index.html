@@ -401,6 +401,7 @@
         return base + (needsKk ? 'kkuṁ' : 'uṁ');
       }
       if (caseType === 'verb_pres') {
+        if (stemIso === 'ākuka') return 'āṇŭ';
         const needsKk = /[lr]$/.test(stemIso) || stemIso.endsWith('kkuka');
         const base = stemIso.replace(/(kkuka|ykkuka|uka|ŭ|u)$/, '');
         return base + (needsKk ? 'kkunnu' : 'unnu');
@@ -1024,30 +1025,56 @@
             learnedEvents++;
           }
 
+          // Step A: Lexicon-anchored alignment (claim matched Pacha word indices first)
+          const claimedPIdx = new Set();
+          const unmatchedEIdx = [];
+
           for (let wi = 0; wi < eLemmas.length; wi++) {
-            const { lemma, tag, affix } = eLemmas[wi];
+            const { lemma } = eLemmas[wi];
             const prevEn = wi > 0 ? eLemmas[wi - 1].lemma : '^';
             const nextEn = wi + 1 < eLemmas.length ? eLemmas[wi + 1].lemma : '$';
             const entry = state.lexicon.find(e => e.en === lemma);
 
             if (entry) {
-              // Learn which Pacha alternative appears in target line
               let matchedAlt = null;
+              let matchedPIdx = -1;
               for (const altIso of entry.tgtIso) {
                 const stemCheck = altIso.replace(/(kkuka|uka|aṁ|am|ŭ|u)$/, '');
-                if (pIsos.some(pi => pi === altIso || (stemCheck.length >= 2 && pi.startsWith(stemCheck)))) {
-                  matchedAlt = altIso;
-                  break;
+                for (let pi = 0; pi < pIsos.length; pi++) {
+                  if (claimedPIdx.has(pi)) continue;
+                  const pIso = pIsos[pi];
+                  if (pIso === altIso || (stemCheck.length >= 2 && pIso.startsWith(stemCheck)) || (entry.pastIso && pIso === entry.pastIso)) {
+                    matchedAlt = altIso;
+                    matchedPIdx = pi;
+                    break;
+                  }
                 }
+                if (matchedPIdx !== -1) break;
               }
-              if (matchedAlt) {
+              if (matchedAlt && matchedPIdx !== -1) {
+                claimedPIdx.add(matchedPIdx);
                 this.learnContext(prevEn, nextEn, matchedAlt, eLemmas.map(x => x.lemma));
                 learnedEvents++;
+              } else {
+                unmatchedEIdx.push(wi);
               }
-            } else if (eContent.length === pWords.length) {
-              // Aligned unknown pair -> learn English stem & English affix -> Pacha tag!
-              const pWord = pWords[wi];
-              const pIso = pIsos[wi];
+            } else {
+              unmatchedEIdx.push(wi);
+            }
+          }
+
+          // Step B: Align remaining unmatched English tokens with unclaimed Pacha tokens in SOV order
+          const freePIdx = [];
+          for (let pi = 0; pi < pWords.length; pi++) {
+            if (!claimedPIdx.has(pi)) freePIdx.push(pi);
+          }
+          if (unmatchedEIdx.length && unmatchedEIdx.length === freePIdx.length) {
+            for (let k = 0; k < unmatchedEIdx.length; k++) {
+              const wi = unmatchedEIdx[k];
+              const pi = freePIdx[k];
+              const { lemma, affix } = eLemmas[wi];
+              const pWord = pWords[pi];
+              const pIso = pIsos[pi];
               discovered.set(`${lemma}|||${pWord}`, (discovered.get(`${lemma}|||${pWord}`) || 0) + 1);
               this.bump(`M|${eContent[wi]}|${pWord}`, 1);
 
@@ -1061,6 +1088,7 @@
               } else {
                 this.bump(`S|${lemma}|${pIso}`, 1);
               }
+              learnedEvents++;
             }
           }
         }
