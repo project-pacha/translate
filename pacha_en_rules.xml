@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pachaEnRules version="1.0" direction="en-to-pacha" order="SOV">
+  <!-- 1. English Irregular Lemmas (WordNet / Morpha style) -->
+  <irregulars>
+    <m form="went" lemma="go" tag="verb_past" />
+    <m form="gone" lemma="go" tag="verb_past" />
+    <m form="came" lemma="come" tag="verb_past" />
+    <m form="saw" lemma="see" tag="verb_past" />
+    <m form="seen" lemma="see" tag="verb_past" />
+    <m form="ate" lemma="eat" tag="verb_past" />
+    <m form="eaten" lemma="eat" tag="verb_past" />
+    <m form="drank" lemma="drink" tag="verb_past" />
+    <m form="drunk" lemma="drink" tag="verb_past" />
+    <m form="spoke" lemma="speak" tag="verb_past" />
+    <m form="spoken" lemma="speak" tag="verb_past" />
+    <m form="said" lemma="say" tag="verb_past" />
+    <m form="wrote" lemma="write" tag="verb_past" />
+    <m form="written" lemma="write" tag="verb_past" />
+    <m form="took" lemma="take" tag="verb_past" />
+    <m form="taken" lemma="take" tag="verb_past" />
+    <m form="gave" lemma="give" tag="verb_past" />
+    <m form="given" lemma="give" tag="verb_past" />
+    <m form="made" lemma="make" tag="verb_past" />
+    <m form="knew" lemma="know" tag="verb_past" />
+    <m form="known" lemma="know" tag="verb_past" />
+    <m form="thought" lemma="think" tag="verb_past" />
+    <m form="ran" lemma="run" tag="verb_past" />
+    <m form="slept" lemma="sleep" tag="verb_past" />
+    <m form="was" lemma="be" tag="verb_past" />
+    <m form="were" lemma="be" tag="verb_past" />
+    <m form="is" lemma="be" tag="verb_pres" />
+    <m form="are" lemma="be" tag="verb_pres" />
+    <m form="am" lemma="be" tag="verb_pres" />
+    <m form="had" lemma="have" tag="verb_past" />
+    <m form="has" lemma="have" tag="verb_pres" />
+    <m form="began" lemma="begin" tag="verb_past" />
+    <m form="begun" lemma="begin" tag="verb_past" />
+    <m form="shone" lemma="shine" tag="verb_past" />
+    <m form="children" lemma="child" tag="pl" />
+    <m form="men" lemma="man" tag="pl" />
+    <m form="women" lemma="woman" tag="pl" />
+    <m form="people" lemma="person" tag="pl" />
+    <m form="eyes" lemma="eye" tag="pl" />
+    <m form="trees" lemma="tree" tag="pl" />
+    <m form="leaves" lemma="leaf" tag="pl" />
+    <m form="lives" lemma="life" tag="pl" />
+    <m form="better" lemma="good" tag="" />
+    <m form="best" lemma="good" tag="" />
+    <m form="worse" lemma="bad" tag="" />
+    <m form="worst" lemma="bad" tag="" />
+  </irregulars>
+
+  <!-- 2. English Stop Articles (omitted in Malayalam) -->
+  <articles items="the,a,an" />
+
+  <!-- 3. Preposition -> Pacha Malayalam Case / Postposition Tag -->
+  <prepositions>
+    <p word="in" tag="loc" />
+    <p word="inside" tag="loc" />
+    <p word="at" tag="loc" />
+    <p word="on" tag="loc" />
+    <p word="of" tag="gen" />
+    <p word="to" tag="allative" />
+    <p word="into" tag="allative" />
+    <p word="towards" tag="allative" />
+    <p word="for" tag="for_āyi" />
+    <p word="from" tag="abl" />
+    <p word="with" tag="with" />
+    <p word="by" tag="ins" />
+    <p word="through" tag="ins" />
+    <p word="without" tag="illāte" />
+    <p word="like" tag="c_pōle" />
+    <p word="until" tag="ōḷaṁ" />
+    <p word="every" tag="dist_tōṟuṁ" />
+    <p word="each" tag="dist_tōṟuṁ" />
+  </prepositions>
+
+  <!-- 4. Modal / Auxiliary -> Pacha Verb Tense / Mood Tag -->
+  <modals>
+    <m word="will" tag="verb_fut" />
+    <m word="shall" tag="verb_fut" />
+    <m word="must" tag="verb_aṇaṁ" />
+    <m word="should" tag="verb_aṇaṁ" />
+    <m word="don't" tag="verb_illa" />
+    <m word="doesn't" tag="verb_illa" />
+    <m word="didn't" tag="verb_illa" />
+    <m word="cannot" tag="verb_illa" />
+    <m word="can't" tag="verb_illa" />
+  </modals>
+
+  <!-- 5. English Derivational & Inflectional Affix Rules -->
+  <affixes>
+    <a affix="-less" tag="illāte" />
+    <a affix="-ly" tag="for_āyi" />
+    <a affix="-ful" tag="mod_uḷḷa" />
+    <a affix="-ed" tag="verb_past" />
+    <a affix="-ing" tag="verb_pres" />
+    <a affix="-s" tag="pl" />
+    <a affix="-es" tag="pl" />
+  </affixes>
+
+  <!-- 6. SVO -> SOV Clause Splitters & Target Oblique Gemination -->
+  <syntax order="SOV" clauseSplitters="and,but" />
+  <obliqueGemination suffixes="ṭŭ,ṟŭ" precedingVowels="ā,ī,ū,ē,ō" cases="loc,gen,dat,acc,ins,allative,abl" />
+</pachaEnRules>

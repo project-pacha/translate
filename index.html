@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacha Translate — English to പച്ചമലയാളം</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.7.0/sql-wasm.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+      background-color: #ffffff;
+      color: #202124;
+      overflow-x: hidden;
+    }
+    .ml-text { font-family: 'Noto Sans Malayalam', 'Inter', sans-serif; line-height: 1.65; }
+    .gt-card {
+      background: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(60, 64, 67, 0.08);
+    }
+    .gt-lang-tab {
+      color: #5f6368;
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .gt-lang-tab.active {
+      color: #1a73e8;
+      border-bottom-color: #1a73e8;
+      font-weight: 600;
+    }
+    .gt-tok-ok {
+      border-bottom: 1.5px solid #34a853;
+      border-radius: 3px;
+      padding: 1px 3px;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+    .gt-tok-ok:hover, .gt-tok-ok.selected {
+      background-color: #e6f4ea;
+    }
+    .gt-tok-unk {
+      border-bottom: 1.5px dashed #fbbc04;
+      background-color: #fef7e0;
+      border-radius: 3px;
+      padding: 1px 3px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white">
+  <!-- Classic Google Translate Top Bar -->
+  <header class="h-14 border-b border-[#e0e0e0] bg-white sticky top-0 z-30">
+    <div class="max-w-[1200px] h-full mx-auto px-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="relative w-8 h-8 flex items-center justify-center shrink-0" aria-hidden="true">
+          <div class="w-5 h-5 rounded-sm bg-[#4285f4] text-white text-[10px] font-bold flex items-center justify-center absolute top-0.5 left-0.5 shadow-sm">E</div>
+          <div class="w-5 h-5 rounded-sm bg-[#e8eaed] text-[#3c4043] text-[11px] font-bold flex items-center justify-center absolute bottom-0.5 right-0.5 border border-[#dadce0] ml-text">പ</div>
+        </div>
+        <div class="flex items-baseline gap-1.5">
+          <span class="text-[20px] font-normal tracking-tight text-[#5f6368]">Pacha</span>
+          <span class="text-[20px] font-medium tracking-tight text-[#202124]">Translate</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="sqlite-status-badge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#f1f3f4] text-[#5f6368]">Loading dictionary…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subtle Grey Band Behind Classic Translator Box -->
+  <div class="bg-[#fafafa] border-b border-[#e8eaed] flex-1">
+    <main class="max-w-[1200px] mx-auto px-3 sm:px-6 py-5 space-y-4">
+      <!-- Mode Pill Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#e8f0fe] text-[#1967d2] text-xs font-semibold border border-[#d2e3fc]">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
+            Text · SVO → SOV
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-[#5f6368] mr-1">Try:</span>
+          <button type="button" data-sample="The sun shines in the sky" class="px-2.5 py-1 rounded-full bg-white border border-[#dadce0] hover:bg-[#f1f3f4] text-[#3c4043]">The sun shines in the sky</button>
+          <button type="button" data-sample="Children will go to the house" class="px-2.5 py-1 rounded-full bg-white border border-[#dadce0] hover:bg-[#f1f3f4] text-[#3c4043]">Children will go to the house</button>
+          <button type="button" data-sample="Children went to the river without fear" class="px-2.5 py-1 rounded-full bg-white border border-[#dadce0] hover:bg-[#f1f3f4] text-[#3c4043]">Children went to the river without fear</button>
+        </div>
+      </div>
+
+      <!-- Classic Dual-Pane Google Translate Card -->
+      <section class="gt-card overflow-hidden">
+        <!-- Language Bar -->
+        <div class="grid grid-cols-[1fr_auto_1fr] items-center border-b border-[#e0e0e0] bg-white px-2 sm:px-4">
+          <div class="flex items-center">
+            <button type="button" class="gt-lang-tab active px-3 py-3 text-xs sm:text-sm uppercase tracking-wide">English</button>
+          </div>
+          <div class="px-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full text-[#5f6368] bg-[#f8f9fa] border border-[#e8eaed]" title="English (SVO) to Pacha Malayalam (SOV)">→</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <button type="button" class="gt-lang-tab active px-3 py-3 text-xs sm:text-sm uppercase tracking-wide ml-text">പച്ചമലയാളം</button>
+            <span id="coverage-pill" class="hidden sm:inline-block text-[11px] font-medium text-[#5f6368]">—</span>
+          </div>
+        </div>
+
+        <!-- Dual Panes -->
+        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#e0e0e0]">
+          <!-- Left: English Input -->
+          <div class="p-4 flex flex-col justify-between min-h-[220px] bg-white relative">
+            <div class="flex items-start gap-2">
+              <textarea id="source-input" rows="6" maxlength="5000" placeholder="Enter English text" class="w-full text-lg sm:text-xl text-[#202124] placeholder-[#80868b] bg-transparent border-0 focus:outline-none resize-none leading-relaxed"></textarea>
+              <button id="btn-clear-input" type="button" title="Clear text" class="hidden w-8 h-8 rounded-full hover:bg-[#f1f3f4] text-[#5f6368] flex items-center justify-center shrink-0 text-lg">&times;</button>
+            </div>
+            <div class="flex items-center justify-between pt-3 text-xs text-[#5f6368]">
+              <span id="lemma-hint" class="font-mono text-[11px] truncate max-w-[75%]"></span>
+              <span id="char-count">0 / 5,000</span>
+            </div>
+          </div>
+
+          <!-- Right: Pacha Malayalam Output -->
+          <div class="p-4 flex flex-col justify-between min-h-[220px] bg-[#f5f5f5]">
+            <div id="output-display" class="ml-text text-lg sm:text-xl text-[#202124] whitespace-pre-wrap leading-relaxed">
+              <span class="text-[#80868b]">Translation</span>
+            </div>
+            <div class="flex items-center justify-between pt-4 text-xs text-[#5f6368]">
+              <span class="text-[11px]">Click any word for alternatives &amp; grammar</span>
+              <div class="flex items-center gap-1">
+                <button id="btn-suggest-edit" type="button" title="Suggest an edit" class="px-2.5 py-1.5 rounded-md hover:bg-[#e8eaed] text-[#5f6368] font-medium inline-flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                  Suggest edit
+                </button>
+                <button id="btn-copy-output" type="button" title="Copy translation" class="px-2.5 py-1.5 rounded-md hover:bg-[#e8eaed] text-[#5f6368] font-medium inline-flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Classic Dictionary / Alternatives Panel -->
+      <section id="alts-panel" class="hidden gt-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8eaed] pb-2">
+          <h2 id="alts-title" class="text-xs font-semibold uppercase tracking-wider text-[#5f6368]">Word Breakdown &amp; Alternatives</h2>
+          <span class="text-[11px] text-[#5f6368]">SOV word order applied</span>
+        </div>
+        <div id="alts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Suggest an Edit Modal -->
+  <div id="suggest-modal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg border border-[#dadce0] shadow-xl max-w-md w-full p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-medium text-[#202124]">Suggest a translation edit</h3>
+        <button id="btn-close-modal" type="button" class="text-[#5f6368] hover:text-[#202124] text-xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div>
+          <label class="block text-[#5f6368] mb-1">English source</label>
+          <input id="sug-src" type="text" readonly class="w-full px-3 py-2 rounded border border-[#dadce0] bg-[#f8f9fa] text-[#202124]" />
+        </div>
+        <div>
+          <label class="block text-[#5f6368] mb-1">Suggested Pacha Malayalam</label>
+          <input id="sug-tgt" type="text" placeholder="Enter better Pacha Malayalam translation..." class="w-full px-3 py-2 rounded border border-[#dadce0] ml-text text-sm" />
+        </div>
+        <div>
+          <label class="block text-[#5f6368] mb-1">Notes (optional)</label>
+          <input id="sug-note" type="text" placeholder="Context or grammar note" class="w-full px-3 py-2 rounded border border-[#dadce0]" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btn-cancel-modal" type="button" class="px-3 py-1.5 rounded text-xs font-medium text-[#5f6368] hover:bg-[#f1f3f4]">Cancel</button>
+        <button id="btn-submit-sug" type="button" class="px-4 py-1.5 rounded text-xs font-medium bg-[#1a73e8] hover:bg-[#1557b0] text-white">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#323232] text-white px-4 py-2 rounded text-xs font-medium shadow-lg"></div>
+
+  <script>
+    // ==================== CONFIGURE GITHUB / CORRECTIONS ====================
+    const CONFIG = {
+      dbUrl: 'pacha_en_malayalam.db',
+      correctionEndpoint: '', // Optional no-login Formspree/Web3Forms URL
+      githubRepo: '',         // Optional 'admin/pacha-en' for GitHub Issue fallback
+      githubLabels: 'translation-edit'
+    };
+
+    // ==================== 1. ISO-15919 <-> MALAYALAM & SANDHI GENERATOR ====================
+    const ML_INDEP_VOWELS = { 'അ':'a','ആ':'ā','ഇ':'i','ഈ':'ī','ഉ':'u','ഊ':'ū','ഋ':'r̥','എ':'e','ഏ':'ē','ഐ':'ai','ഒ':'o','ഓ':'ō','ഔ':'au' };
+    const ML_DEP_VOWELS = { 'ാ':'ā','ി':'i','ീ':'ī','ു':'u','ൂ':'ū','ൃ':'r̥','െ':'e','േ':'ē','ൈ':'ai','ൊ':'o','ോ':'ō','ൗ':'au' };
+    const ML_CONSONANTS = {
+      'ക':'k','ഖ':'kh','ഗ':'g','ഘ':'gh','ങ':'ṅ','ച':'c','ഛ':'ch','ജ':'j','ഝ':'jh','ഞ':'ñ',
+      'ട':'ṭ','ഠ':'ṭh','ഡ':'ḍ','ഢ':'ḍh','ണ':'ṇ','ത':'t','ഥ':'th','ദ':'d','ധ':'dh','ന':'n',
+      'പ':'p','ഫ':'ph','ബ':'b','ഭ':'bh','മ':'m','യ':'y','ര':'r','ല':'l','വ':'v','ശ':'ś',
+      'ഷ':'ṣ','സ':'s','ഹ':'h','ള':'ḷ','ഴ':'ḻ','റ':'ṟ','ഩ':'ṉ'
+    };
+    const ML_CHILLU = { 'ൺ':'ṇ','ൻ':'n','ർ':'r','ൽ':'l','ൾ':'ḷ','ൿ':'k' };
+    const ISO_INDEP_VOWEL_MAP = { 'a':'അ','ā':'ആ','i':'ഇ','ī':'ഈ','u':'ഉ','ū':'ഊ','r̥':'ഋ','e':'എ','ē':'ഏ','ai':'ഐ','o':'ഒ','ō':'ഓ','au':'ഔ' };
+    const ISO_DEP_VOWEL_MAP = { 'a':'','ā':'ാ','i':'ി','ī':'ീ','u':'ു','ū':'ൂ','r̥':'ൃ','e':'െ','ē':'േ','ai':'ൈ','o':'ൊ','ō':'ോ','au':'ൗ' };
+    const ISO_CONS_MAP = {
+      'k':'ക','kh':'ഖ','g':'ഗ','gh':'ഘ','ṅ':'ങ','c':'ച','ch':'ഛ','j':'ജ','jh':'ഝ','ñ':'ഞ',
+      'ṭ':'ട','ṭh':'ഠ','ḍ':'ഡ','ḍh':'ഢ','ṇ':'ണ','t':'ത','th':'ഥ','d':'ദ','dh':'ധ','n':'ന',
+      'p':'പ','ph':'ഫ','b':'ബ','bh':'ഭ','m':'മ','y':'യ','r':'ര','l':'ല','v':'വ','ś':'ശ',
+      'ṣ':'ഷ','s':'സ','h':'ഹ','ḷ':'ള','ḻ':'ഴ','ṟ':'റ','ṉ':'ഩ','ṯ':'റ'
+    };
+    const ISO_CHILLU_END_MAP = { 'ṇ':'ൺ','n':'ൻ','r':'ർ','l':'ൽ','ḷ':'ൾ' };
+    const ISO_VOWELS_LIST = ['ai','au','r̥','ā','ī','ū','ē','ō','a','i','u','e','o'];
+    const ISO_CONSONANTS_LIST = Object.keys(ISO_CONS_MAP).sort((a,b) => b.length - a.length);
+
+    function normalizeMalayalam(str) {
+      return String(str || '').normalize('NFC')
+        .replace(/[\u200B-\u200D\uFEFF]/g, '')
+        .replace(/\u0D7A/g, 'ൺ').replace(/\u0D7B/g, 'ൻ').replace(/\u0D7C/g, 'ർ').replace(/\u0D7D/g, 'ൽ').replace(/\u0D7E/g, 'ൾ');
+    }
+
+    function mlToIso(str) {
+      const s = normalizeMalayalam(str);
+      let out = '';
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (ML_INDEP_VOWELS[ch]) { out += ML_INDEP_VOWELS[ch]; continue; }
+        if (ML_CHILLU[ch]) { out += ML_CHILLU[ch]; continue; }
+        if (ch === 'ം') { out += 'ṁ'; continue; }
+        if (ch === 'ഃ') { out += 'ḥ'; continue; }
+        if (ML_CONSONANTS[ch]) {
+          const next = s[i + 1];
+          if (next === '്') {
+            if (s[i + 2] && (ML_CONSONANTS[s[i + 2]] || ML_DEP_VOWELS[s[i + 2]])) {
+              out += (ch === 'ന' && s[i + 2] === 'റ') ? 'n' : ML_CONSONANTS[ch];
+              i += 1;
+            } else {
+              out += ML_CONSONANTS[ch] + 'ŭ';
+              i += 1;
+            }
+          } else if (next && ML_DEP_VOWELS[next]) {
+            out += ML_CONSONANTS[ch] + ML_DEP_VOWELS[next];
+            i += 1;
+          } else {
+            out += ML_CONSONANTS[ch] + 'a';
+          }
+          continue;
+        }
+        out += ch;
+      }
+      return out;
+    }
+
+    function isoToMlWord(word) {
+      let out = '';
+      let i = 0;
+      const matchFrom = (list, idx) => { for (const item of list) if (word.startsWith(item, idx)) return item; return null; };
+      while (i < word.length) {
+        if (word[i] === 'ṁ' || word[i] === 'ṃ') { out += 'ം'; i++; continue; }
+        if (word[i] === 'ḥ') { out += 'ഃ'; i++; continue; }
+        const cons = matchFrom(ISO_CONSONANTS_LIST, i);
+        if (cons) {
+          i += cons.length;
+          if (word[i] === 'ŭ') { out += ISO_CONS_MAP[cons] + '്'; i++; continue; }
+          const vow = matchFrom(ISO_VOWELS_LIST, i);
+          if (vow) { out += ISO_CONS_MAP[cons] + ISO_DEP_VOWEL_MAP[vow]; i += vow.length; continue; }
+          if (i >= word.length) {
+            out += ISO_CHILLU_END_MAP[cons] || (ISO_CONS_MAP[cons] + '്');
+          } else if (ISO_CHILLU_END_MAP[cons]) {
+            const nextCons = matchFrom(ISO_CONSONANTS_LIST, i);
+            const isConj = (nextCons && nextCons === cons) ||
+              (cons === 'ṇ' && nextCons === 'ṭ') ||
+              (cons === 'n' && ['t','ṯ','d','m','r','ś','s','y','v'].includes(nextCons)) ||
+              (['ḷ','l','r'].includes(cons) && nextCons === 'y');
+            out += isConj ? (ISO_CONS_MAP[cons] + '്') : ISO_CHILLU_END_MAP[cons];
+          } else {
+            out += ISO_CONS_MAP[cons] + '്';
+          }
+          continue;
+        }
+        const vow = matchFrom(ISO_VOWELS_LIST, i);
+        if (vow) { out += ISO_INDEP_VOWEL_MAP[vow]; i += vow.length; continue; }
+        out += word[i]; i++;
+      }
+      return out;
+    }
+
+    function isoToMl(isoText) {
+      return String(isoText || '').split(/(\s+|[.,!?;:"'()—–\-]+)/).map(tok => (!tok || /^\s+$/.test(tok) || /^[.,!?;:"'()—–\-]+$/.test(tok)) ? tok : isoToMlWord(tok)).join('');
+    }
+
+    function isShortVowelBefore(s) {
+      const idx = s.length - 2;
+      return idx >= 0 && ['a','i','u','e','o'].includes(s[idx]);
+    }
+    function isLongVowelBefore(s) {
+      const idx = s.length - 2;
+      return idx >= 0 && ['ā','ī','ū','ē','ō'].includes(s[idx]);
+    }
+
+    // Two-Level Target Sandhi Synthesizer (shared with Malayalam -> Pacha Malayalam)
+    function applyCaseSandhiIso(stemIso, caseType, entryMeta = {}) {
+      if (!caseType) return stemIso;
+      const isGendered = Boolean(entryMeta.isGendered);
+      const rSandhi = entryMeta.rSandhi || 'ril';
+      const endsAm = stemIso.endsWith('am') || stemIso.endsWith('aṁ');
+
+      const obliqueStem = (s) => {
+        if (OBLIQUE_GEM_CONFIG.suffixes.some(sf => s.endsWith(sf)) && OBLIQUE_GEM_CONFIG.precedingVowels.some(v => s.slice(0, -2).endsWith(v))) {
+          const c = s[s.length - 2];
+          return s.slice(0, -2) + c + c + 'ŭ';
+        }
+        return s;
+      };
+
+      const joinVowelSuffix = (s, suf) => {
+        if (s.endsWith('m') || s.endsWith('ṁ')) return s.slice(0, -1) + 'm' + suf;
+        if (s.endsWith('ŭ')) return s.slice(0, -1) + suf;
+        if (/[aāiīeē]$/.test(s) || s.endsWith('ai')) return s + 'y' + suf;
+        if (s.endsWith('vu')) return s.slice(0, -1) + suf;
+        if (/[uūoō]$/.test(s) || s.endsWith('au')) return s + 'v' + suf;
+        if (s.endsWith('ṇ') && isShortVowelBefore(s)) return s + 'ṇ' + suf;
+        if (s.endsWith('r')) return rSandhi === 'ṟil' ? s.slice(0, -1) + 'ṟ' + suf : s + suf;
+        return s + suf;
+      };
+
+      if (caseType === 'pl') {
+        if (isGendered) {
+          if (endsAm) return stemIso.slice(0, -2) + 'anmār';
+          if (stemIso.endsWith('ḷ')) return stemIso + 'umār';
+          if (stemIso.endsWith('ŭ')) return stemIso.slice(0, -1) + 'umār';
+          return stemIso + 'mār';
+        }
+        if (endsAm) return stemIso.slice(0, -2) + 'aṅṅaḷ';
+        if (stemIso.endsWith('ā') || stemIso.endsWith('u') || stemIso.endsWith('ū')) return stemIso + 'kkaḷ';
+        if (stemIso.endsWith('ŭ')) return stemIso.slice(0, -1) + 'ukaḷ';
+        if (/[rlṇnḷ]$/.test(stemIso)) return stemIso + 'ukaḷ';
+        return stemIso + 'kaḷ';
+      }
+      if (caseType === 'loc') {
+        if (endsAm) return stemIso.slice(0, -2) + 'attil';
+        return joinVowelSuffix(obliqueStem(stemIso), 'il');
+      }
+      if (caseType === 'gen') {
+        if (endsAm) return stemIso.slice(0, -2) + 'attinṯe';
+        if (stemIso.endsWith('a') || stemIso.endsWith('i')) return stemIso + 'yuṭe';
+        if (stemIso.endsWith('n')) return isLongVowelBefore(stemIso) ? stemIso + 'inṯe' : stemIso + 'ṯe';
+        if (stemIso.endsWith('kaḷ') || stemIso.endsWith('ṅṅaḷ') || stemIso.endsWith('mār') || stemIso.endsWith('var')) return stemIso + 'uṭe';
+        return joinVowelSuffix(obliqueStem(stemIso), 'inṯe');
+      }
+      if (caseType === 'dat') {
+        if (endsAm) return stemIso.slice(0, -2) + 'attinŭ';
+        if (stemIso.endsWith('a') || stemIso.endsWith('ā')) return stemIso + 'ykkŭ';
+        if (stemIso.endsWith('i') || stemIso.endsWith('ī') || stemIso.endsWith('ai')) return stemIso + 'kkŭ';
+        const obl = obliqueStem(stemIso);
+        if (obl.endsWith('ŭ')) return obl.slice(0, -1) + 'inŭ';
+        return joinVowelSuffix(obl, 'inŭ');
+      }
+      if (caseType === 'acc') {
+        if (endsAm) return stemIso.slice(0, -2) + 'atte';
+        return joinVowelSuffix(obliqueStem(stemIso), 'e');
+      }
+      if (caseType === 'ins') {
+        if (endsAm) return stemIso.slice(0, -2) + 'attāl';
+        return joinVowelSuffix(obliqueStem(stemIso), 'āl');
+      }
+      if (caseType === 'allative') {
+        if (endsAm) return stemIso.slice(0, -2) + 'attilēkkŭ';
+        return joinVowelSuffix(obliqueStem(stemIso), 'ilēkkŭ');
+      }
+      if (caseType === 'abl') {
+        return applyCaseSandhiIso(stemIso, 'loc', entryMeta) + 'ninnŭ';
+      }
+      if (caseType === 'with') {
+        if (endsAm) return stemIso.slice(0, -2) + 'avumāyi';
+        return joinVowelSuffix(stemIso, 'umāyi');
+      }
+      if (caseType === 'for_āyi') return joinVowelSuffix(stemIso, 'āyi');
+      if (caseType === 'conj') {
+        if (endsAm) return stemIso.slice(0, -2) + 'avuṁ';
+        return joinVowelSuffix(stemIso, 'uṁ');
+      }
+      if (caseType === 'cop') return joinVowelSuffix(stemIso, 'āṇŭ');
+      if (caseType === 'neg_alla') return joinVowelSuffix(stemIso, 'alla');
+      if (caseType === 'illāte') return joinVowelSuffix(stemIso, 'illāte');
+      if (caseType === 'c_pōle') return (stemIso.endsWith('ŭ') ? stemIso.slice(0, -1) + 'u' : stemIso) + 'pōle';
+      if (caseType === 'ōḷaṁ') return joinVowelSuffix(stemIso, 'ōḷaṁ');
+      if (caseType === 'ōṭe') return joinVowelSuffix(stemIso, 'ōṭe');
+      if (caseType.startsWith('dist_')) {
+        if (endsAm) return stemIso.slice(0, -1) + 'n' + caseType.slice(5);
+        if (stemIso.endsWith('ŭ')) return stemIso.slice(0, -1) + 'u' + caseType.slice(5);
+        return stemIso + caseType.slice(5);
+      }
+      if (caseType === 'mod_āya') return joinVowelSuffix(stemIso, 'āya');
+      if (caseType === 'mod_uḷḷa') return joinVowelSuffix(stemIso, 'uḷḷa');
+      if (caseType === 'verb_fut') {
+        const needsKk = /[lr]$/.test(stemIso) || stemIso.endsWith('kkuka');
+        const base = stemIso.replace(/(kkuka|ykkuka|uka|ŭ|u)$/, '');
+        return base + (needsKk ? 'kkuṁ' : 'uṁ');
+      }
+      if (caseType === 'verb_pres') {
+        const needsKk = /[lr]$/.test(stemIso) || stemIso.endsWith('kkuka');
+        const base = stemIso.replace(/(kkuka|ykkuka|uka|ŭ|u)$/, '');
+        return base + (needsKk ? 'kkunnu' : 'unnu');
+      }
+      if (caseType === 'verb_aṇaṁ') {
+        const needsKk = /[lr]$/.test(stemIso) || stemIso.endsWith('kkuka');
+        const base = stemIso.replace(/(kkuka|ykkuka|uka|ŭ|u)$/, '');
+        return base + (needsKk ? 'kkaṇaṁ' : 'aṇaṁ');
+      }
+      if (caseType === 'verb_illa') {
+        const needsKk = /[lr]$/.test(stemIso) || stemIso.endsWith('kkuka');
+        const base = stemIso.replace(/(kkuka|ykkuka|uka|ŭ|u)$/, '');
+        return base + (needsKk ? 'kkilla' : 'illa');
+      }
+      if (caseType === 'verb_arutŭ') {
+        const needsKk = /[lr]$/.test(stemIso) || stemIso.endsWith('kkuka');
+        const base = stemIso.replace(/(kkuka|ykkuka|uka|ŭ|u)$/, '');
+        return base + (needsKk ? 'kkarutŭ' : 'arutŭ');
+      }
+      if (caseType === 'verb_inf') {
+        const needsKk = /[lr]$/.test(stemIso) || stemIso.endsWith('kkuka');
+        const base = stemIso.replace(/(kkuka|ykkuka|uka|ŭ|u)$/, '');
+        return base + (needsKk ? 'kkān' : 'ān');
+      }
+      if (caseType === 'verb_past') {
+        if (entryMeta.pastIso) return entryMeta.pastIso;
+        if (stemIso.endsWith('kkuka')) return stemIso.slice(0, -5) + 'ccu';
+        if (stemIso.endsWith('uka')) return stemIso.slice(0, -3) + 'i';
+        return stemIso;
+      }
+      return stemIso;
+    }
+
+    function applyCaseSandhiChainIso(stemIso, chain, meta = {}) {
+      let cur = stemIso;
+      for (const ct of (chain || [])) cur = applyCaseSandhiIso(cur, ct, meta);
+      return cur;
+    }
+
+    // ==================== 2. OPEN-SOURCE ENGLISH LEMMATIZER (WORDNET/MORPHA + IRREGULARS) ====================
+    const EN_IRREGULARS = {
+      // Irregular Verbs
+      am:'be', is:'be', are:'be', was:'be', were:'be', been:'be', being:'be',
+      has:'have', had:'have', having:'have', does:'do', did:'do', done:'do', doing:'do',
+      goes:'go', went:'go', gone:'go', going:'go', came:'come', coming:'come',
+      saw:'see', seen:'see', seeing:'see', took:'take', taken:'take', taking:'take',
+      made:'make', making:'make', gave:'give', given:'give', giving:'give',
+      knew:'know', known:'know', thought:'think', told:'tell', said:'say',
+      wrote:'write', written:'write', writing:'write', read:'read', spoke:'speak', spoken:'speak',
+      ate:'eat', eaten:'eat', drank:'drink', drunk:'drink', ran:'run', running:'run',
+      sat:'sit', sitting:'sit', stood:'stand', slept:'sleep', felt:'feel',
+      bought:'buy', brought:'bring', caught:'catch', taught:'teach', fought:'fight',
+      found:'find', lost:'lose', left:'leave', kept:'keep', held:'hold',
+      heard:'hear', built:'build', sent:'send', spent:'spend', grew:'grow', grown:'grow',
+      fell:'fall', fallen:'fall', broke:'break', broken:'break', chose:'choose', chosen:'choose',
+      drove:'drive', driven:'drive', flew:'fly', flown:'fly', forgot:'forget', forgotten:'forget',
+      got:'get', gotten:'get', sang:'sing', sung:'sing', swam:'swim', swum:'swim',
+      wore:'wear', worn:'wear', won:'win', winning:'win', began:'begin', begun:'begin',
+      // Irregular Nouns & Adjectives
+      children:'child', men:'man', women:'woman', people:'person', feet:'foot', teeth:'tooth',
+      mice:'mouse', geese:'goose', oxen:'ox', leaves:'leaf', knives:'knife', lives:'life', wives:'wife',
+      wolves:'wolf', calves:'calf', halves:'half', shelves:'shelf', thieves:'thief',
+      better:'good', best:'good', worse:'bad', worst:'bad', further:'far', farthest:'far'
+    };
+
+    const EN_PAST_FORMS = new Set([
+      'was','were','had','did','went','came','saw','took','made','gave','knew','thought','told','said',
+      'wrote','spoke','ate','drank','ran','sat','stood','slept','felt','bought','brought','caught','taught',
+      'fought','found','lost','left','kept','held','heard','built','sent','spent','grew','fell','broke',
+      'chose','drove','flew','forgot','got','sang','swam','wore','won','began'
+    ]);
+
+    function lemmatizeEn(wordRaw, knownLexSet = null) {
+      const w = String(wordRaw || '').toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g, '');
+      if (!w) return { lemma: '', tag: null, affix: null };
+      if (EN_IRREGULARS[w]) {
+        const lemma = EN_IRREGULARS[w];
+        const isPast = EN_PAST_FORMS.has(w);
+        const isPl = ['children','men','women','people','feet','teeth','mice','geese','oxen','leaves','knives','lives','wives','wolves','calves','halves','shelves','thieves'].includes(w);
+        return { lemma, tag: isPast ? 'verb_past' : (isPl ? 'pl' : null), affix: isPast ? 'irreg_past' : (isPl ? 'irreg_pl' : null) };
+      }
+      if (knownLexSet && knownLexSet.has(w)) return { lemma: w, tag: null, affix: null };
+
+      // Possessive 's
+      if (w.endsWith("'s") && w.length > 3) return { lemma: w.slice(0, -2), tag: 'gen', affix: "'s" };
+
+      // Suffix rules (Morpha-style)
+      if (w.endsWith('ies') && w.length > 4) return { lemma: w.slice(0, -3) + 'y', tag: 'pl', affix: '-ies' };
+      if (w.endsWith('ves') && w.length > 4) {
+        const f1 = w.slice(0, -3) + 'f', f2 = w.slice(0, -3) + 'fe';
+        return { lemma: (knownLexSet && knownLexSet.has(f2)) ? f2 : f1, tag: 'pl', affix: '-ves' };
+      }
+      if (/(ss|sh|ch|x|z)es$/.test(w) && w.length > 4) return { lemma: w.slice(0, -2), tag: 'pl', affix: '-es' };
+      if (w.endsWith('s') && !w.endsWith('ss') && !w.endsWith('us') && !w.endsWith('is') && w.length > 3) {
+        return { lemma: w.slice(0, -1), tag: 'pl', affix: '-s' };
+      }
+      if (w.endsWith('ied') && w.length > 4) return { lemma: w.slice(0, -3) + 'y', tag: 'verb_past', affix: '-ied' };
+      if (w.endsWith('ed') && w.length > 4) {
+        let base = w.slice(0, -2);
+        if (/([bcdfghjklmnpqrstvwxyz])\1$/.test(base) && !/(ss|ll|ff|zz)$/.test(base)) base = base.slice(0, -1);
+        else if (knownLexSet && knownLexSet.has(base + 'e')) base = base + 'e';
+        return { lemma: base, tag: 'verb_past', affix: '-ed' };
+      }
+      if (w.endsWith('ing') && w.length > 5) {
+        let base = w.slice(0, -3);
+        if (/([bcdfghjklmnpqrstvwxyz])\1$/.test(base)) base = base.slice(0, -1);
+        else if (knownLexSet && knownLexSet.has(base + 'e')) base = base + 'e';
+        return { lemma: base, tag: 'verb_pres', affix: '-ing' };
+      }
+      if (w.endsWith('less') && w.length > 6) return { lemma: w.slice(0, -4), tag: 'illāte', affix: '-less' };
+      if (w.endsWith('lessly') && w.length > 8) return { lemma: w.slice(0, -6), tag: 'illāte', affix: '-lessly' };
+      if (w.endsWith('ly') && w.length > 4) return { lemma: w.slice(0, -2), tag: 'ōṭe', affix: '-ly' };
+      if (w.endsWith('ful') && w.length > 5) return { lemma: w.slice(0, -3), tag: 'mod_uḷḷa', affix: '-ful' };
+      return { lemma: w, tag: null, affix: null };
+    }
+
+    // ==================== 3. SEED ENGLISH -> PACHA MALAYALAM LEXICON ====================
+    const SEED_EN_LEXICON = [
+      // Nature & Elements
+      { id:'en1', en:'sun', tgt:['ഞായർ','പകലോൻ'], pos:'നാമം' },
+      { id:'en2', en:'moon', tgt:['തിങ്കൾ','നിലാവ്'], pos:'നാമം' },
+      { id:'en3', en:'earth', tgt:['മണ്ണ്','നിലം'], pos:'നാമം' },
+      { id:'en4', en:'land', tgt:['നിലം','മണ്ണ്'], pos:'നാമം' },
+      { id:'en5', en:'water', tgt:['വെള്ളം','നീർ'], pos:'നാമം' },
+      { id:'en6', en:'fire', tgt:['തീ','നെരുപ്പ്'], pos:'നാമം' },
+      { id:'en7', en:'wind', tgt:['കാറ്റ്','തെന്നൽ'], pos:'നാമം' },
+      { id:'en8', en:'air', tgt:['കാറ്റ്'], pos:'നാമം' },
+      { id:'en9', en:'sea', tgt:['കടൽ','ആഴി'], pos:'നാമം' },
+      { id:'en10', en:'ocean', tgt:['കടൽ','ആഴി'], pos:'നാമം' },
+      { id:'en11', en:'mountain', tgt:['മല','കുന്ന്'], pos:'നാമം' },
+      { id:'en12', en:'hill', tgt:['കുന്ന്','മല'], pos:'നാമം' },
+      { id:'en13', en:'river', tgt:['പുഴ','ആറ്'], pos:'നാമം' },
+      { id:'en14', en:'sky', tgt:['വാനം','വിണ്ണ്'], pos:'നാമം' },
+      { id:'en15', en:'tree', tgt:['മരം'], pos:'നാമം' },
+      { id:'en16', en:'forest', tgt:['കാട്'], pos:'നാമം' },
+      { id:'en17', en:'flower', tgt:['പൂവ്','മലർ'], pos:'നാമം' },
+      { id:'en18', en:'rain', tgt:['മഴ'], pos:'നാമം' },
+      { id:'en19', en:'star', tgt:['വിൺമീൻ','താര'], pos:'നാമം' },
+      { id:'en20', en:'light', tgt:['വെളിച്ചം','ഒളി'], pos:'നാമം' },
+      { id:'en21', en:'darkness', tgt:['ഇരുട്ട്','ഇരുൾ'], pos:'നാമം' },
+      // People & Society
+      { id:'en22', en:'person', tgt:['ആൾ'], pos:'നാമം', isGendered:true },
+      { id:'en23', en:'man', tgt:['ആൺ','ആൾ'], pos:'നാമം', isGendered:true },
+      { id:'en24', en:'woman', tgt:['പെൺ'], pos:'നാമം', isGendered:true },
+      { id:'en25', en:'child', tgt:['കുട്ടി','പൈതൽ'], pos:'നാമം' },
+      { id:'en26', en:'friend', tgt:['തോഴൻ','കൂട്ടുകാരൻ'], pos:'നാമം', isGendered:true },
+      { id:'en27', en:'king', tgt:['കോൻ','അരചൻ'], pos:'നാമം', isGendered:true },
+      { id:'en28', en:'house', tgt:['വീട്','ഇല്ലം'], pos:'നാമം' },
+      { id:'en29', en:'home', tgt:['വീട്','അകം'], pos:'നാമം' },
+      { id:'en30', en:'village', tgt:['ഊര്','ചേരി'], pos:'നാമം' },
+      { id:'en31', en:'city', tgt:['പട്ടണം','ഊര്'], pos:'നാമം' },
+      { id:'en32', en:'court', tgt:['നീതിപീഠം'], pos:'നാമം' },
+      { id:'en33', en:'farm', tgt:['കൃഷിയിടം','വയൽ'], pos:'നാമം' },
+      { id:'en34', en:'law', tgt:['ചട്ടം'], pos:'നാമം' },
+      { id:'en35', en:'book', tgt:['പൊത്തകം','ഏട്'], pos:'നാമം' },
+      { id:'en36', en:'word', tgt:['ചൊല്ല്','വാക്ക്'], pos:'നാമം' },
+      { id:'en37', en:'name', tgt:['പേര്'], pos:'നാമം' },
+      { id:'en38', en:'time', tgt:['നേരം','പൊഴുത്'], pos:'നാമം' },
+      { id:'en39', en:'day', tgt:['നാൾ','പകൽ'], pos:'നാമം' },
+      { id:'en40', en:'night', tgt:['ഇരവ്','രാത്രി'], pos:'നാമം' },
+      { id:'en41', en:'year', tgt:['ആണ്ട്'], pos:'നാമം' },
+      { id:'en42', en:'eye', tgt:['കണ്ണ്'], pos:'നാമം' },
+      { id:'en43', en:'hand', tgt:['കൈ'], pos:'നാമം' },
+      { id:'en44', en:'heart', tgt:['നെഞ്ച്','ഉള്ളം'], pos:'നാമം' },
+      { id:'en45', en:'mind', tgt:['ഉള്ളം'], pos:'നാമം' },
+      { id:'en46', en:'love', tgt:['അൻപ്','സ്നേഹം'], pos:'നാമം' },
+      { id:'en47', en:'fear', tgt:['പേടി'], pos:'നാമം' },
+      { id:'en48', en:'truth', tgt:['വായ്മ','നേര്'], pos:'നാമം' },
+      { id:'en49', en:'pain', tgt:['നോവ്'], pos:'നാമം' },
+      { id:'en50', en:'smoke', tgt:['പുക'], pos:'നാമം' },
+      { id:'en51', en:'dream', tgt:['കനവ്'], pos:'നാമം' },
+      // Pronouns
+      { id:'en52', en:'i', tgt:['ഞാൻ'], pos:'സർവ്വനാമം' },
+      { id:'en53', en:'we', tgt:['നാം','ഞങ്ങൾ'], pos:'സർവ്വനാമം' },
+      { id:'en54', en:'you', tgt:['നീ','നിങ്ങൾ'], pos:'സർവ്വനാമം' },
+      { id:'en55', en:'he', tgt:['അവൻ'], pos:'സർവ്വനാമം' },
+      { id:'en56', en:'she', tgt:['അവൾ'], pos:'സർവ്വനാമം' },
+      { id:'en57', en:'they', tgt:['അവർ'], pos:'സർവ്വനാമം' },
+      { id:'en58', en:'it', tgt:['അത്'], pos:'സർവ്വനാമം' },
+      { id:'en59', en:'this', tgt:['ഇത്'], pos:'സർവ്വനാമം' },
+      { id:'en60', en:'that', tgt:['അത്'], pos:'സർവ്വനാമം' },
+      // Adjectives & Adverbs
+      { id:'en61', en:'beautiful', tgt:['അഴകുള്ള'], pos:'വിശേഷണം' },
+      { id:'en62', en:'good', tgt:['നല്ല'], pos:'വിശേഷണം' },
+      { id:'en63', en:'bad', tgt:['തീത്ത'], pos:'വിശേഷണം' },
+      { id:'en64', en:'big', tgt:['വലിയ'], pos:'വിശേഷണം' },
+      { id:'en65', en:'small', tgt:['ചെറിയ'], pos:'വിശേഷണം' },
+      { id:'en66', en:'new', tgt:['പുതിയ'], pos:'വിശേഷണം' },
+      { id:'en67', en:'old', tgt:['പഴയ'], pos:'വിശേഷണം' },
+      { id:'en68', en:'happy', tgt:['മകിഴ്ചിയുള്ള'], pos:'വിശേഷണം' },
+      { id:'en69', en:'true', tgt:['നേരായ'], pos:'വിശേഷണം' },
+      { id:'en70', en:'here', tgt:['ഇവിടെ'], pos:'അവ്യയം' },
+      { id:'en71', en:'there', tgt:['അവിടെ'], pos:'അവ്യയം' },
+      { id:'en72', en:'now', tgt:['ഇപ്പോൾ'], pos:'അവ്യയം' },
+      { id:'en73', en:'always', tgt:['എപ്പോഴും'], pos:'അവ്യയം' },
+      { id:'en74', en:'and', tgt:['ഉം'], pos:'അവ്യയം' },
+      // Verbs
+      { id:'en75', en:'go', tgt:['പോകുക'], past:'പോയി', pos:'ക്രിയ' },
+      { id:'en76', en:'come', tgt:['വരുക'], past:'വന്നു', pos:'ക്രിയ' },
+      { id:'en77', en:'see', tgt:['കാണുക'], past:'കണ്ടു', pos:'ക്രിയ' },
+      { id:'en78', en:'look', tgt:['നോക്കുക'], past:'നോക്കി', pos:'ക്രിയ' },
+      { id:'en79', en:'eat', tgt:['തിന്നുക'], past:'തിന്നു', pos:'ക്രിയ' },
+      { id:'en80', en:'drink', tgt:['കുടിക്കുക'], past:'കുടിച്ചു', pos:'ക്രിയ' },
+      { id:'en81', en:'speak', tgt:['പറയുക','മിണ്ടുക'], past:'പറഞ്ഞു', pos:'ക്രിയ' },
+      { id:'en82', en:'say', tgt:['പറയുക'], past:'പറഞ്ഞു', pos:'ക്രിയ' },
+      { id:'en83', en:'write', tgt:['എഴുതുക'], past:'എഴുതി', pos:'ക്രിയ' },
+      { id:'en84', en:'read', tgt:['വായിക്കുക'], past:'വായിച്ചു', pos:'ക്രിയ' },
+      { id:'en85', en:'shine', tgt:['മിന്നുക','തിളങ്ങുക'], past:'മിന്നി', pos:'ക്രിയ' },
+      { id:'en86', en:'walk', tgt:['നടക്കുക'], past:'നടന്നു', pos:'ക്രിയ' },
+      { id:'en87', en:'run', tgt:['ഓടുക'], past:'ഓടി', pos:'ക്രിയ' },
+      { id:'en88', en:'give', tgt:['കൊടുക്കുക','തരുക'], past:'കൊടുത്തു', pos:'ക്രിയ' },
+      { id:'en89', en:'take', tgt:['എടുക്കുക'], past:'എടുത്തു', pos:'ക്രിയ' },
+      { id:'en90', en:'make', tgt:['ഉണ്ടാക്കുക','തീർക്കുക'], past:'ഉണ്ടാക്കി', pos:'ക്രിയ' },
+      { id:'en91', en:'know', tgt:['അറിയുക'], past:'അറിഞ്ഞു', pos:'ക്രിയ' },
+      { id:'en92', en:'think', tgt:['നിനയ്ക്കുക'], past:'നിനച്ചു', pos:'ക്രിയ' },
+      { id:'en93', en:'live', tgt:['വാഴുക','പാർക്കുക'], past:'വാണു', pos:'ക്രിയ' },
+      { id:'en94', en:'sleep', tgt:['ഉറങ്ങുക'], past:'ഉറങ്ങി', pos:'ക്രിയ' },
+      { id:'en95', en:'be', tgt:['ആകുക'], past:'ആയി', pos:'ക്രിയ' },
+      { id:'en96', en:'have', tgt:['ഉണ്ടാകുക'], past:'ഉണ്ടായി', pos:'ക്രിയ' },
+      { id:'en97', en:'breathe', tgt:['ഉയിർക്കുക','ശ്വസിക്കുക'], past:'ഉയിർത്തു', pos:'ക്രിയ' },
+      { id:'en98', en:'inhale', tgt:['വലിക്കുക'], past:'വലിച്ചു', pos:'ക്രിയ' },
+      { id:'en99', en:'begin', tgt:['തുടങ്ങുക'], past:'തുടങ്ങി', pos:'ക്രിയ' },
+      { id:'en100', en:'defeat', tgt:['തോൽപ്പിക്കുക'], past:'തോൽപ്പിച്ചു', pos:'ക്രിയ' }
+    ];
+
+    const EN_STOP_ARTICLES = new Set(['the','a','an']);
+    const EN_PREP_MAP = {
+      'in':'loc', 'inside':'loc', 'at':'loc', 'on':'loc',
+      'of':'gen',
+      'to':'allative', 'into':'allative', 'towards':'allative',
+      'for':'for_āyi',
+      'from':'abl',
+      'with':'with',
+      'by':'ins', 'through':'ins',
+      'without':'illāte',
+      'like':'c_pōle',
+      'until':'ōḷaṁ',
+      'every':'dist_tōṟuṁ', 'each':'dist_tōṟuṁ'
+    };
+    const EN_MODAL_MAP = {
+      'will':'verb_fut', 'shall':'verb_fut',
+      'must':'verb_aṇaṁ', 'should':'verb_aṇaṁ',
+      "don't":'verb_illa', "doesn't":'verb_illa', "didn't":'verb_illa',
+      'cannot':'verb_illa', "can't":'verb_illa'
+    };
+
+    const RULES_XML_KEY = 'pacha_en_rules_xml_v1';
+    let EN_CLAUSE_SPLITTERS = new Set(['and', 'but']);
+    let OBLIQUE_GEM_CONFIG = { suffixes: ['ṭŭ', 'ṟŭ'], precedingVowels: ['ā', 'ī', 'ū', 'ē', 'ō'] };
+
+    function parseEnRulesXml(xmlText) {
+      try {
+        const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+        if (doc.querySelector('parsererror')) return false;
+
+        const irrNodes = doc.querySelectorAll('irregulars > m');
+        if (irrNodes.length) {
+          Object.keys(EN_IRREGULARS).forEach(k => delete EN_IRREGULARS[k]);
+          irrNodes.forEach(n => {
+            const form = (n.getAttribute('form') || '').toLowerCase();
+            const lemma = (n.getAttribute('lemma') || '').toLowerCase();
+            const tag = n.getAttribute('tag') || '';
+            if (form && lemma) EN_IRREGULARS[form] = [lemma, tag];
+          });
+        }
+
+        const artNode = doc.querySelector('articles');
+        if (artNode && artNode.getAttribute('items')) {
+          EN_STOP_ARTICLES.clear();
+          artNode.getAttribute('items').split(',').map(s => s.trim().toLowerCase()).filter(Boolean).forEach(w => EN_STOP_ARTICLES.add(w));
+        }
+
+        const prepNodes = doc.querySelectorAll('prepositions > p');
+        if (prepNodes.length) {
+          Object.keys(EN_PREP_MAP).forEach(k => delete EN_PREP_MAP[k]);
+          prepNodes.forEach(n => {
+            const w = (n.getAttribute('word') || '').toLowerCase();
+            const t = n.getAttribute('tag') || '';
+            if (w && t) EN_PREP_MAP[w] = t;
+          });
+        }
+
+        const modNodes = doc.querySelectorAll('modals > m');
+        if (modNodes.length) {
+          Object.keys(EN_MODAL_MAP).forEach(k => delete EN_MODAL_MAP[k]);
+          modNodes.forEach(n => {
+            const w = (n.getAttribute('word') || '').toLowerCase();
+            const t = n.getAttribute('tag') || '';
+            if (w && t) EN_MODAL_MAP[w] = t;
+          });
+        }
+
+        const synNode = doc.querySelector('syntax');
+        if (synNode && synNode.getAttribute('clauseSplitters')) {
+          EN_CLAUSE_SPLITTERS = new Set(synNode.getAttribute('clauseSplitters').split(',').map(s => s.trim().toLowerCase()).filter(Boolean));
+        }
+
+        const gemNode = doc.querySelector('obliqueGemination');
+        if (gemNode) {
+          OBLIQUE_GEM_CONFIG = {
+            suffixes: (gemNode.getAttribute('suffixes') || 'ṭŭ,ṟŭ').split(',').map(s => s.trim()).filter(Boolean),
+            precedingVowels: (gemNode.getAttribute('precedingVowels') || 'ā,ī,ū,ē,ō').split(',').map(s => s.trim()).filter(Boolean)
+          };
+        }
+        return true;
+      } catch (e) { return false; }
+    }
+
+    async function loadExternalEnRulesXml() {
+      try {
+        const cached = localStorage.getItem(RULES_XML_KEY);
+        if (cached) parseEnRulesXml(cached);
+      } catch (e) {}
+      if (location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch('pacha_en_rules.xml');
+          if (res.ok) {
+            const txt = await res.text();
+            if (parseEnRulesXml(txt)) {
+              try { localStorage.setItem(RULES_XML_KEY, txt); } catch (e) {}
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
+    const STORE_KEY = 'pacha_en_lexicon_v1';
+    const TINYLM_KEY = 'pacha_en_tinylm_v1';
+    const DB_STORE_KEY = 'pacha_en_db_b64_v1';
+
+    let SQL = null;
+    let db = null;
+
+    let state = {
+      lexicon: [],
+      catSegments: [],
+      selectedAlts: {},
+      lastTranslation: []
+    };
+
+    function uint8ToBase64(u8) {
+      let s = '';
+      for (let i = 0; i < u8.length; i += 0x8000) {
+        s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+      }
+      return btoa(s);
+    }
+    function base64ToUint8(b64) {
+      const bin = atob(b64);
+      const u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      return u8;
+    }
+    function updateSqliteBadge(txt, ok = true) {
+      const el = document.getElementById('sqlite-status-badge');
+      if (!el) return;
+      el.textContent = txt;
+      el.className = ok
+        ? 'text-[10px] font-mono bg-emerald-50 text-[#146c43] border border-emerald-200 px-2 py-0.5 rounded-full font-semibold'
+        : 'text-[10px] font-mono bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full font-semibold';
+    }
+    function ensureEnSqliteSchema(database) {
+      database.run(`
+        CREATE TABLE IF NOT EXISTS en_lexicon (
+          id TEXT PRIMARY KEY,
+          en TEXT NOT NULL,
+          tgt_json TEXT NOT NULL,
+          tgt_iso_json TEXT NOT NULL,
+          past TEXT DEFAULT '',
+          past_iso TEXT DEFAULT '',
+          pos TEXT DEFAULT 'നാമം',
+          is_gendered INTEGER DEFAULT 0,
+          r_sandhi TEXT DEFAULT 'ril',
+          notes TEXT DEFAULT ''
+        );
+        CREATE TABLE IF NOT EXISTS en_ngram_stats (
+          ctx_key TEXT PRIMARY KEY,
+          count INTEGER DEFAULT 1
+        );
+        CREATE TABLE IF NOT EXISTS en_cat_segments (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          src TEXT NOT NULL,
+          tgt TEXT NOT NULL,
+          confirmed INTEGER DEFAULT 0
+        );
+      `);
+    }
+    function seedEnDatabase(database) {
+      ensureEnSqliteSchema(database);
+      const stmt = database.prepare('INSERT OR REPLACE INTO en_lexicon (id, en, tgt_json, tgt_iso_json, past, past_iso, pos, is_gendered, r_sandhi, notes) VALUES (?,?,?,?,?,?,?,?,?,?)');
+      for (const e of SEED_EN_LEXICON) {
+        const tgtIso = e.tgt.map(t => mlToIso(normalizeMalayalam(t)));
+        const pastIso = e.past ? mlToIso(normalizeMalayalam(e.past)) : '';
+        stmt.run([e.id, e.en, JSON.stringify(e.tgt), JSON.stringify(tgtIso), e.past || '', pastIso, e.pos || 'നാമം', e.isGendered ? 1 : 0, e.rSandhi || 'ril', e.notes || '']);
+      }
+      stmt.free();
+    }
+    function persistEnDbToStorage() {
+      if (!db) return;
+      try {
+        const u8 = db.export();
+        localStorage.setItem(DB_STORE_KEY, uint8ToBase64(u8));
+        const kb = Math.max(1, Math.round(u8.length / 1024));
+        updateSqliteBadge(`SQLite WASM · ${kb} KB`, true);
+      } catch (e) {}
+    }
+    function syncEnStateFromDb() {
+      if (!db) return;
+      ensureEnSqliteSchema(db);
+      const lexRes = db.exec('SELECT id, en, tgt_json, tgt_iso_json, past, past_iso, pos, is_gendered, r_sandhi, notes FROM en_lexicon ORDER BY en ASC');
+      if (lexRes.length && lexRes[0].values.length) {
+        state.lexicon = lexRes[0].values.map(r => ({
+          id: r[0], en: r[1], tgt: JSON.parse(r[2] || '[]'), tgtIso: JSON.parse(r[3] || '[]'),
+          past: r[4] || '', pastIso: r[5] || '', pos: r[6] || 'നാമം', isGendered: Boolean(r[7]), rSandhi: r[8] || 'ril', notes: r[9] || ''
+        }));
+      }
+      const ngRes = db.exec('SELECT ctx_key, count FROM en_ngram_stats');
+      PachaEnTinyLM.counts = {};
+      if (ngRes.length) {
+        for (const [k, c] of ngRes[0].values) PachaEnTinyLM.counts[k] = Number(c) || 1;
+      }
+      const catRes = db.exec('SELECT src, tgt, confirmed FROM en_cat_segments ORDER BY id ASC');
+      state.catSegments = catRes.length ? catRes[0].values.map(r => ({ src: r[0], tgt: r[1], confirmed: Boolean(r[2]) })) : [];
+    }
+    function syncEnNgramToDb() {
+      if (!db) return;
+      db.run('CREATE TABLE IF NOT EXISTS en_ngram_stats (ctx_key TEXT PRIMARY KEY, count INTEGER DEFAULT 1)');
+      db.run('DELETE FROM en_ngram_stats');
+      const stmt = db.prepare('INSERT INTO en_ngram_stats (ctx_key, count) VALUES (?, ?)');
+      for (const [k, c] of Object.entries(PachaEnTinyLM.counts || {})) stmt.run([k, c]);
+      stmt.free();
+      persistEnDbToStorage();
+    }
+    function syncCatSegmentsToDb(segments) {
+      if (!db) return;
+      db.run('DELETE FROM en_cat_segments');
+      const stmt = db.prepare('INSERT INTO en_cat_segments (src, tgt, confirmed) VALUES (?, ?, ?)');
+      for (const s of segments || []) stmt.run([s.src, s.tgt, s.confirmed ? 1 : 0]);
+      stmt.free();
+      persistEnDbToStorage();
+    }
+    function upsertEnEntryToDb(e) {
+      if (!db) return;
+      const stmt = db.prepare('INSERT OR REPLACE INTO en_lexicon (id, en, tgt_json, tgt_iso_json, past, past_iso, pos, is_gendered, r_sandhi, notes) VALUES (?,?,?,?,?,?,?,?,?,?)');
+      stmt.run([e.id, e.en, JSON.stringify(e.tgt), JSON.stringify(e.tgtIso), e.past || '', e.pastIso || '', e.pos || 'നാമം', e.isGendered ? 1 : 0, e.rSandhi || 'ril', e.notes || '']);
+      stmt.free();
+      persistEnDbToStorage();
+    }
+    function deleteEnEntryFromDb(id) {
+      if (!db) return;
+      db.run('DELETE FROM en_lexicon WHERE id = ?', [id]);
+      persistEnDbToStorage();
+    }
+    async function initSqliteEngine() {
+      try {
+        if (typeof window.initSqlJs !== 'function') throw new Error('sql.js unavailable');
+        SQL = await window.initSqlJs({ locateFile: f => 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.7.0/' + f });
+        const savedB64 = localStorage.getItem(DB_STORE_KEY);
+        if (savedB64) {
+          db = new SQL.Database(base64ToUint8(savedB64));
+          ensureEnSqliteSchema(db);
+        } else if (location.protocol.startsWith('http')) {
+          try {
+            const res = await fetch('pacha_en_malayalam.db');
+            if (res.ok) {
+              db = new SQL.Database(new Uint8Array(await res.arrayBuffer()));
+              ensureEnSqliteSchema(db);
+            }
+          } catch (e) {}
+        }
+        if (!db) {
+          db = new SQL.Database();
+          seedEnDatabase(db);
+          // Migrate any prior localStorage lexicon/tinylm if present
+          try {
+            const oldNg = JSON.parse(localStorage.getItem(TINYLM_KEY) || '{}');
+            if (Object.keys(oldNg).length) {
+              PachaEnTinyLM.counts = oldNg;
+              syncEnNgramToDb();
+            }
+          } catch (e) {}
+        }
+        syncEnStateFromDb();
+        persistEnDbToStorage();
+      } catch (err) {
+        updateSqliteBadge('SQLite Fallback', false);
+      }
+    }
+
+    function isoEditDist(a, b, maxD = 2) {
+      if (Math.abs(a.length - b.length) > maxD) return maxD + 1;
+      const n = a.length, m = b.length;
+      const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+      for (let i = 0; i <= n; i++) dp[i][0] = i;
+      for (let j = 0; j <= m; j++) dp[0][j] = j;
+      for (let i = 1; i <= n; i++) {
+        let rowMin = maxD + 1;
+        for (let j = 1; j <= m; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          let v = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, dp[i - 2][j - 2] + cost);
+          dp[i][j] = v;
+          if (v < rowMin) rowMin = v;
+        }
+        if (rowMin > maxD) return maxD + 1;
+      }
+      return dp[n][m];
+    }
+
+    // ==================== 4. TINY AI FOR ENGLISH CONTEXT & AFFIXES ====================
+    const PachaEnTinyLM = {
+      counts: {}, // U|, L|, R|, T|, B|, M|, S|, A|<enAffix>|<pachaTag>
+      load() {
+        try {
+          const raw = localStorage.getItem(TINYLM_KEY);
+          if (raw) this.counts = JSON.parse(raw) || {};
+        } catch (e) {}
+      },
+      save() {
+        try { localStorage.setItem(TINYLM_KEY, JSON.stringify(this.counts)); } catch (e) {}
+        syncEnNgramToDb();
+      },
+      bump(k, delta = 1) { if (k) this.counts[k] = (this.counts[k] || 0) + delta; },
+      learnContext(prevEn, nextEn, tgtIso, topicEns = []) {
+        if (!tgtIso) return;
+        this.bump(`U|${tgtIso}`, 1);
+        if (prevEn) this.bump(`L|${prevEn}|${tgtIso}`, 1);
+        if (nextEn) this.bump(`R|${tgtIso}|${nextEn}`, 1);
+        if (prevEn && nextEn) this.bump(`T|${prevEn}|${nextEn}|${tgtIso}`, 1);
+        for (const tw of topicEns) if (tw && tw.length >= 3) this.bump(`B|${tw}|${tgtIso}`, 1);
+      },
+      scoreAlt(prevEn, nextEn, tgtIso, topicEns = []) {
+        if (!tgtIso) return 0;
+        const u = this.counts[`U|${tgtIso}`] || 0;
+        const l = prevEn ? (this.counts[`L|${prevEn}|${tgtIso}`] || 0) : 0;
+        const r = nextEn ? (this.counts[`R|${tgtIso}|${nextEn}`] || 0) : 0;
+        const t = (prevEn && nextEn) ? (this.counts[`T|${prevEn}|${nextEn}|${tgtIso}`] || 0) : 0;
+        let b = 0;
+        for (const tw of topicEns) if (tw) b += (this.counts[`B|${tw}|${tgtIso}`] || 0);
+        return u + (l * 3) + (r * 3) + (t * 6) + (b * 2);
+      },
+      bestAltIdx(prevEn, nextEn, entry, topicEns = []) {
+        if (!entry || !entry.tgtIso || entry.tgtIso.length <= 1) return 0;
+        let bestIdx = 0, bestScore = -1;
+        for (let i = 0; i < entry.tgtIso.length; i++) {
+          const s = this.scoreAlt(prevEn, nextEn, entry.tgtIso[i], topicEns);
+          if (s > bestScore) { bestScore = s; bestIdx = i; }
+        }
+        return bestScore > 0 ? bestIdx : 0;
+      },
+      learnEnAffix(enAffix, pachaTag) {
+        if (!enAffix || !pachaTag) return;
+        this.bump(`A|${enAffix}|${pachaTag}`, 1);
+      },
+      lookupEnAffixTag(enAffix) {
+        if (!enAffix) return null;
+        const prefix = `A|${enAffix}|`;
+        let bestTag = null, bestC = 0;
+        for (const [k, c] of Object.entries(this.counts)) {
+          if (k.startsWith(prefix) && c > bestC) { bestC = c; bestTag = k.slice(prefix.length); }
+        }
+        return bestTag;
+      },
+      lookupMemory(enPhrase) {
+        if (!enPhrase) return null;
+        const prefix = `M|${enPhrase}|`;
+        let bestTgt = null, bestC = 0;
+        for (const [k, c] of Object.entries(this.counts)) {
+          if (k.startsWith(prefix) && c > bestC) { bestC = c; bestTgt = k.slice(prefix.length); }
+        }
+        return bestTgt;
+      },
+      lookupStemMemory(enLemma) {
+        if (!enLemma) return null;
+        const prefix = `S|${enLemma}|`;
+        let bestStem = null, bestC = 0;
+        for (const [k, c] of Object.entries(this.counts)) {
+          if (k.startsWith(prefix) && c > bestC) { bestC = c; bestStem = k.slice(prefix.length); }
+        }
+        return bestStem;
+      },
+      detectPachaEndingTag(pachaWordIso) {
+        const ENDINGS = [
+          { suf:'illāte', tag:'illāte' }, { suf:'ilēkkŭ', tag:'allative' }, { suf:'ilninnŭ', tag:'abl' },
+          { suf:'umāyi', tag:'with' }, { suf:'inṯe', tag:'gen' }, { suf:'uṭe', tag:'gen' },
+          { suf:'ṅṅaḷ', tag:'pl' }, { suf:'ukaḷ', tag:'pl' }, { suf:'kaḷ', tag:'pl' },
+          { suf:'il', tag:'loc' }, { suf:'ōṭe', tag:'ōṭe' }, { suf:'uḷḷa', tag:'mod_uḷḷa' },
+          { suf:'āya', tag:'mod_āya' }, { suf:'unnu', tag:'verb_pres' }, { suf:'illa', tag:'verb_illa' },
+          { suf:'arutŭ', tag:'verb_arutŭ' }, { suf:'uṁ', tag:'verb_fut' }
+        ];
+        for (const e of ENDINGS) {
+          if (pachaWordIso.length > e.suf.length + 1 && pachaWordIso.endsWith(e.suf)) {
+            let st = pachaWordIso.slice(0, -e.suf.length);
+            if (st.endsWith('att')) st = st.slice(0, -3) + 'aṁ';
+            else if (st.endsWith('y') || st.endsWith('v')) st = st.slice(0, -1);
+            return { stemIso: st, tag: e.tag };
+          }
+        }
+        return null;
+      },
+      trainParallelCorpus(enText, pachaText) {
+        const enLines = String(enText || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
+        const paLines = String(pachaText || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
+        const pairsCount = Math.min(enLines.length, paLines.length);
+        const knownSet = new Set(state.lexicon.map(e => e.en));
+        const discovered = new Map();
+        let learnedEvents = 0;
+
+        for (let li = 0; li < pairsCount; li++) {
+          const eWords = enLines[li].toLowerCase().replace(/[.,!?;:"'()—–]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+          const pWords = normalizeMalayalam(paLines[li]).replace(/[.,!?;:"'()—–]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+          const pIsos = pWords.map(w => mlToIso(w));
+          const eContent = eWords.filter(w => !EN_STOP_ARTICLES.has(w));
+          const eLemmas = eContent.map(w => lemmatizeEn(w, knownSet));
+
+          // Store full phrase memory
+          const fullEn = eWords.join(' ');
+          const fullPa = pWords.join(' ');
+          if (fullEn && fullPa) {
+            this.bump(`M|${fullEn}|${fullPa}`, 1);
+            learnedEvents++;
+          }
+
+          for (let wi = 0; wi < eLemmas.length; wi++) {
+            const { lemma, tag, affix } = eLemmas[wi];
+            const prevEn = wi > 0 ? eLemmas[wi - 1].lemma : '^';
+            const nextEn = wi + 1 < eLemmas.length ? eLemmas[wi + 1].lemma : '$';
+            const entry = state.lexicon.find(e => e.en === lemma);
+
+            if (entry) {
+              // Learn which Pacha alternative appears in target line
+              let matchedAlt = null;
+              for (const altIso of entry.tgtIso) {
+                const stemCheck = altIso.replace(/(kkuka|uka|aṁ|am|ŭ|u)$/, '');
+                if (pIsos.some(pi => pi === altIso || (stemCheck.length >= 2 && pi.startsWith(stemCheck)))) {
+                  matchedAlt = altIso;
+                  break;
+                }
+              }
+              if (matchedAlt) {
+                this.learnContext(prevEn, nextEn, matchedAlt, eLemmas.map(x => x.lemma));
+                learnedEvents++;
+              }
+            } else if (eContent.length === pWords.length) {
+              // Aligned unknown pair -> learn English stem & English affix -> Pacha tag!
+              const pWord = pWords[wi];
+              const pIso = pIsos[wi];
+              discovered.set(`${lemma}|||${pWord}`, (discovered.get(`${lemma}|||${pWord}`) || 0) + 1);
+              this.bump(`M|${eContent[wi]}|${pWord}`, 1);
+
+              const pDecomp = this.detectPachaEndingTag(pIso);
+              if (pDecomp) {
+                this.bump(`S|${lemma}|${pDecomp.stemIso}`, 1);
+                if (affix) {
+                  this.learnEnAffix(affix, pDecomp.tag);
+                  learnedEvents++;
+                }
+              } else {
+                this.bump(`S|${lemma}|${pIso}`, 1);
+              }
+            }
+          }
+        }
+        this.save();
+        return {
+          pairsProcessed: pairsCount,
+          learnedEvents,
+          totalPatterns: Object.keys(this.counts).length,
+          candidates: Array.from(discovered.entries()).map(([k, freq]) => {
+            const [en, tgt] = k.split('|||');
+            return { en, tgt, freq };
+          }).sort((a, b) => b.freq - a.freq)
+        };
+      }
+    };
+    PachaEnTinyLM.load();
+
+    // ==================== 5. ENGLISH -> PACHA TRANSLATION ENGINE ====================
+    function initLexicon() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) {}
+      const raw = (Array.isArray(saved) && saved.length) ? saved : SEED_EN_LEXICON;
+      state.lexicon = raw.map(e => ({
+        ...e,
+        en: String(e.en || '').toLowerCase().trim(),
+        tgtIso: (e.tgt || []).map(t => mlToIso(normalizeMalayalam(t))),
+        pastIso: e.past ? mlToIso(normalizeMalayalam(e.past)) : ''
+      }));
+    }
+
+    function saveLexicon() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state.lexicon.map(({ id, en, tgt, pos, past, isGendered, notes }) => ({ id, en, tgt, pos, past, isGendered, notes }))));
+      } catch (e) {}
+    }
+
+    function lookupEnEntry(lemma, knownSet) {
+      let entry = state.lexicon.find(e => e.en === lemma);
+      if (entry) return { entry, isFuzzy: false };
+      if (lemma.length >= 4) {
+        const maxD = lemma.length >= 8 ? 2 : 1;
+        let best = null, bestD = maxD + 1;
+        for (const e of state.lexicon) {
+          const d = isoEditDist(lemma, e.en, maxD);
+          if (d > 0 && d < bestD) { bestD = d; best = e; if (d === 1) break; }
+        }
+        if (best) return { entry: best, isFuzzy: true };
+      }
+      return null;
+    }
+
+    function translateEnglishText(enInput) {
+      const tokens = String(enInput || '').split(/(\s+|[.,!?;:"()—–\-]+)/).filter(Boolean);
+      const knownSet = new Set(state.lexicon.map(e => e.en));
+      const topicLemmas = tokens.filter(t => /[a-zA-Z]/.test(t)).map(t => lemmatizeEn(t, knownSet).lemma).filter(Boolean);
+      const out = [];
+
+      for (let i = 0; i < tokens.length; i++) {
+        const tok = tokens[i];
+        if (/^\s+$/.test(tok) || /^[.,!?;:"()—–\-]+$/.test(tok)) {
+          out.push({ type: 'punct', raw: tok, out: tok, idx: i });
+          continue;
+        }
+        const low = tok.toLowerCase();
+
+        // 1. Check TinyLM multi-word English phrase memory (up to 6 words)
+        let memHit = null;
+        for (let wLen = 6; wLen >= 2; wLen--) {
+          const wIndices = [];
+          let cur = i, ok = true;
+          while (wIndices.length < wLen && cur < tokens.length) {
+            const rt = tokens[cur];
+            if (/^\s+$/.test(rt)) { cur++; continue; }
+            if (/^[.,!?;:"()—–\-]+$/.test(rt)) { ok = false; break; }
+            wIndices.push(cur); cur++;
+          }
+          if (!ok || wIndices.length < wLen) continue;
+          const phraseKey = wIndices.map(wi => tokens[wi].toLowerCase()).join(' ');
+          const memTgt = PachaEnTinyLM.lookupMemory(phraseKey);
+          if (memTgt) {
+            const spanRaw = tokens.slice(i, wIndices[wLen - 1] + 1).join('');
+            memHit = { endIdx: wIndices[wLen - 1], raw: spanRaw, out: memTgt };
+            break;
+          }
+        }
+        if (memHit) {
+          out.push({ type: 'replaced', raw: memHit.raw, out: memHit.out, lemma: memHit.raw.toLowerCase(), chain: ['ai_phrase'], confidence: 90, key: `${i}_${memHit.raw}`, idx: i });
+          i = memHit.endIdx;
+          continue;
+        }
+
+        // Skip English articles ("the", "a", "an")
+        if (EN_STOP_ARTICLES.has(low)) {
+          // Also drop following space if any so Malayalam doesn't get double spaces
+          if (i + 1 < tokens.length && /^\s+$/.test(tokens[i + 1])) i++;
+          continue;
+        }
+
+        // 2. Preposition + (optional article) + Noun / Modal + Verb grouping
+        let pendingTag = null;
+        let consumedRaw = tok;
+        let targetIdx = i;
+
+        if (EN_PREP_MAP[low] || EN_MODAL_MAP[low]) {
+          pendingTag = EN_PREP_MAP[low] || EN_MODAL_MAP[low];
+          let j = i + 1;
+          while (j < tokens.length && /^\s+$/.test(tokens[j])) j++;
+          if (j < tokens.length && EN_STOP_ARTICLES.has(tokens[j].toLowerCase())) {
+            j++;
+            while (j < tokens.length && /^\s+$/.test(tokens[j])) j++;
+          }
+          if (j < tokens.length && /[a-zA-Z]/.test(tokens[j])) {
+            consumedRaw = tokens.slice(i, j + 1).join('');
+            targetIdx = j;
+          } else {
+            pendingTag = null;
+          }
+        }
+
+        const targetWord = tokens[targetIdx];
+        const lem = lemmatizeEn(targetWord, knownSet);
+        const chain = [];
+        if (lem.tag) chain.push(lem.tag);
+        // Check TinyLM learned English affix tag if lemmatizer had no built-in tag
+        if (!lem.tag && lem.affix) {
+          const learnedTag = PachaEnTinyLM.lookupEnAffixTag(lem.affix);
+          if (learnedTag) chain.push(learnedTag);
+        }
+        if (pendingTag) {
+          if (pendingTag.startsWith('verb_') && chain.includes('verb_past')) chain.splice(chain.indexOf('verb_past'), 1);
+          chain.push(pendingTag);
+        }
+
+        let lexMatch = lookupEnEntry(lem.lemma, knownSet);
+        if (!lexMatch && lem.affix) {
+          const rawFuzzy = lookupEnEntry(targetWord.toLowerCase(), knownSet);
+          if (rawFuzzy) { lexMatch = rawFuzzy; if (lem.tag && chain[0] === lem.tag) chain.shift(); }
+        }
+        const prevLem = out.length ? (out[out.length - 1].lemma || '^') : '^';
+        const nextLem = (targetIdx + 2 < tokens.length && /[a-zA-Z]/.test(tokens[targetIdx + 2])) ? lemmatizeEn(tokens[targetIdx + 2], knownSet).lemma : '$';
+
+        if (lexMatch) {
+          const entry = lexMatch.entry;
+          // Fix 3sg -s/-es on verbs and 'to + verb' infinitive
+          if (entry.pos === 'ക്രിയ') {
+            const plIdx = chain.indexOf('pl');
+            if (plIdx !== -1) chain[plIdx] = 'verb_pres';
+            const allIdx = chain.indexOf('allative');
+            if (allIdx !== -1) chain[allIdx] = 'verb_inf';
+            if (!chain.some(c => c.startsWith('verb_')) && !pendingTag) {
+              chain.push('verb_pres');
+            }
+          }
+          const key = `${targetIdx}_${consumedRaw}`;
+          const chosenIdx = state.selectedAlts[key] !== undefined ? state.selectedAlts[key] : PachaEnTinyLM.bestAltIdx(prevLem, nextLem, entry, topicLemmas);
+          const baseTgtIso = entry.tgtIso[chosenIdx] || entry.tgtIso[0];
+          const outIso = applyCaseSandhiChainIso(baseTgtIso, chain, { isGendered: entry.isGendered, pastIso: entry.pastIso });
+          const outMl = isoToMl(outIso);
+          out.push({
+            type: 'replaced',
+            raw: consumedRaw,
+            out: outMl,
+            lemma: lem.lemma,
+            affix: lem.affix,
+            chain,
+            entry,
+            chosenIdx,
+            confidence: lexMatch.isFuzzy ? 82 : (chain.length ? 95 : 100),
+            isFuzzy: lexMatch.isFuzzy,
+            key,
+            idx: targetIdx
+          });
+          i = targetIdx;
+          continue;
+        }
+
+        // 3. TinyLM Stem / Exact word memory fallback
+        const exactWordMem = PachaEnTinyLM.lookupMemory(targetWord.toLowerCase());
+        const stemMemIso = PachaEnTinyLM.lookupStemMemory(lem.lemma);
+        if (exactWordMem && !chain.length) {
+          out.push({ type: 'replaced', raw: consumedRaw, out: exactWordMem, lemma: lem.lemma, chain: ['ai_word'], confidence: 90, key: `${targetIdx}_${consumedRaw}`, idx: targetIdx });
+          i = targetIdx;
+          continue;
+        }
+        if (stemMemIso) {
+          const outIso = applyCaseSandhiChainIso(stemMemIso, chain, {});
+          out.push({ type: 'replaced', raw: consumedRaw, out: isoToMl(outIso), lemma: lem.lemma, affix: lem.affix, chain, confidence: 88, key: `${targetIdx}_${consumedRaw}`, idx: targetIdx });
+          i = targetIdx;
+          continue;
+        }
+
+        out.push({ type: 'unknown', raw: consumedRaw, out: consumedRaw, lemma: lem.lemma, affix: lem.affix, chain, confidence: 0, key: `${targetIdx}_${consumedRaw}`, idx: targetIdx });
+        i = targetIdx;
+      }
+      return reorderSvoToSov(out);
+    }
+
+    function reorderSvoToSov(tokens) {
+      // Split into clauses at punctuation (.,!?;:()—–) or conjunctions ('and', 'but', etc.)
+      const clauses = [];
+      let cur = [];
+      for (const t of tokens) {
+        if (t.type === 'punct' && /^[.,!?;:()—–]+$/.test(t.raw)) {
+          if (cur.length) clauses.push({ type: 'clause', items: cur });
+          clauses.push({ type: 'sep', item: t });
+          cur = [];
+        } else if (EN_CLAUSE_SPLITTERS.has(t.lemma)) {
+          if (cur.length) clauses.push({ type: 'clause', items: cur });
+          clauses.push({ type: 'sep', item: t });
+          cur = [];
+        } else {
+          cur.push(t);
+        }
+      }
+      if (cur.length) clauses.push({ type: 'clause', items: cur });
+
+      const reordered = [];
+      for (const block of clauses) {
+        if (block.type === 'sep') {
+          reordered.push(block.item);
+          continue;
+        }
+        const words = block.items.filter(t => t.type !== 'punct');
+        const isVerbTok = t => (t.entry && t.entry.pos === 'ക്രിയ') || (t.chain && t.chain.some(c => c.startsWith('verb_')));
+        const vIdx = words.findIndex(isVerbTok);
+
+        if (vIdx >= 0 && vIdx < words.length - 1) {
+          // SVO -> SOV: [Subject tokens before verb] + [Object / PP / Adv tokens after verb] + [Verb]
+          const subj = words.slice(0, vIdx);
+          const objAndAdj = words.slice(vIdx + 1);
+          const verb = words[vIdx];
+          const sovWords = [...subj, ...objAndAdj, verb];
+          // Preserve leading/trailing whitespace if any
+          const hasLeadWs = block.items[0] && block.items[0].type === 'punct' && /^\s+$/.test(block.items[0].raw);
+          const hasTrailWs = block.items[block.items.length - 1] && block.items[block.items.length - 1].type === 'punct' && /^\s+$/.test(block.items[block.items.length - 1].raw);
+          if (hasLeadWs) reordered.push(block.items[0]);
+          sovWords.forEach((w, wi) => {
+            if (wi > 0) reordered.push({ type: 'punct', raw: ' ', out: ' ', idx: -1 });
+            reordered.push(w);
+          });
+          if (hasTrailWs) reordered.push(block.items[block.items.length - 1]);
+        } else {
+          reordered.push(...block.items);
+        }
+      }
+      return reordered;
+    }
+
+    
+
+    // ==================== 6. CLASSIC GOOGLE TRANSLATE UI ====================
+    let selectedTokIdx = null;
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+    function updateBadges() {
+      const pill = document.getElementById('sqlite-status-badge');
+      if (pill) pill.textContent = `${state.lexicon.length} words · ${Object.keys(PachaEnTinyLM.counts).length} AI patterns`;
+    }
+
+    function renderTranslation() {
+      const input = document.getElementById('source-input').value;
+      document.getElementById('char-count').textContent = `${input.length.toLocaleString()} / 5,000`;
+      document.getElementById('btn-clear-input').classList.toggle('hidden', !input.length);
+
+      const toks = translateEnglishText(input);
+      state.lastTranslation = toks;
+      const words = toks.filter(t => t.type !== 'punct');
+      document.getElementById('lemma-hint').textContent = words.slice(0, 6).map(w => w.lemma + (w.chain && w.chain.length ? `[${w.chain.join('+')}]` : '')).join(' · ');
+
+      const outEl = document.getElementById('output-display');
+      const covEl = document.getElementById('coverage-pill');
+      const altsPanel = document.getElementById('alts-panel');
+
+      if (!toks.length) {
+        outEl.innerHTML = '<span class="text-[#80868b]">Translation</span>';
+        if (covEl) covEl.textContent = '—';
+        altsPanel.classList.add('hidden');
+        return;
+      }
+
+      outEl.innerHTML = toks.map((t, i) => {
+        if (t.type === 'punct') return escapeHtml(t.out);
+        const sel = selectedTokIdx === i ? ' selected' : '';
+        if (t.type === 'replaced') return `<span class="gt-tok-ok${sel}" data-tok-idx="${i}">${escapeHtml(t.out)}</span>`;
+        return `<span class="gt-tok-unk${sel}" data-tok-idx="${i}">${escapeHtml(t.out)}</span>`;
+      }).join('');
+
+      const repCount = words.filter(w => w.type === 'replaced').length;
+      const pct = words.length ? Math.round((repCount / words.length) * 100) : 100;
+      if (covEl) covEl.textContent = `${pct}% matched (${repCount}/${words.length})`;
+
+      altsPanel.classList.remove('hidden');
+      const grid = document.getElementById('alts-grid');
+      grid.innerHTML = words.map(t => {
+        if (t.type !== 'replaced' || !t.entry) {
+          return `<div class="p-2.5 rounded border border-[#fde68a] bg-[#fef7e0] text-xs">
+            <div class="font-semibold text-[#92400e]">${escapeHtml(t.raw)} <span class="font-mono text-[10px]">(${escapeHtml(t.lemma)})</span></div>
+            <div class="text-[11px] text-[#b45309] mt-0.5">Not in dictionary yet — use "Suggest edit" or train in CAT.</div>
+          </div>`;
+        }
+        const altsHtml = t.entry.tgtIso.map((iso, ai) => {
+          const form = isoToMl(applyCaseSandhiChainIso(iso, t.chain || [], { isGendered: t.entry.isGendered, pastIso: t.entry.pastIso }));
+          const active = ai === (t.chosenIdx || 0);
+          return `<button type="button" data-alt-key="${escapeHtml(t.key)}" data-alt-idx="${ai}" class="ml-text px-2 py-0.5 rounded text-xs border ${active ? 'bg-[#e8f0fe] border-[#1a73e8] text-[#1967d2] font-semibold' : 'bg-white border-[#dadce0] text-[#3c4043] hover:bg-[#f1f3f4]'}">${escapeHtml(form)}</button>`;
+        }).join('');
+        return `<div class="p-2.5 rounded border border-[#e8eaed] bg-[#fafafa] text-xs space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-[#202124]">${escapeHtml(t.raw)}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-white border border-[#e0e0e0] text-[#5f6368]">${escapeHtml(t.entry.pos)}</span>
+          </div>
+          <div class="font-mono text-[10px] text-[#5f6368]">${escapeHtml(t.lemma)}${t.chain && t.chain.length ? ' + ' + t.chain.join(' + ') : ''}</div>
+          <div class="flex flex-wrap gap-1">${altsHtml}</div>
+        </div>`;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      initLexicon();
+      await loadExternalEnRulesXml();
+      await initSqliteEngine();
+      updateBadges();
+      renderTranslation();
+
+      document.getElementById('source-input').addEventListener('input', () => { selectedTokIdx = null; renderTranslation(); });
+      document.getElementById('btn-clear-input').addEventListener('click', () => {
+        document.getElementById('source-input').value = '';
+        selectedTokIdx = null;
+        renderTranslation();
+      });
+      document.querySelectorAll('[data-sample]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('source-input').value = btn.dataset.sample;
+          selectedTokIdx = null;
+          renderTranslation();
+        });
+      });
+      document.getElementById('btn-copy-output').addEventListener('click', () => {
+        const plain = state.lastTranslation.map(t => t.out).join('');
+        if (!plain) return;
+        if (navigator.clipboard) navigator.clipboard.writeText(plain).then(() => showToast('Translation copied'));
+        else {
+          const ta = document.createElement('textarea'); ta.value = plain; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); showToast('Translation copied'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+      document.getElementById('output-display').addEventListener('click', e => {
+        const sp = e.target.closest('[data-tok-idx]');
+        if (!sp) return;
+        selectedTokIdx = Number(sp.dataset.tokIdx);
+        renderTranslation();
+      });
+      document.getElementById('alts-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-alt-key]');
+        if (!btn) return;
+        state.selectedAlts[btn.dataset.altKey] = Number(btn.dataset.altIdx);
+        renderTranslation();
+      });
+
+      const modal = document.getElementById('suggest-modal');
+      document.getElementById('btn-suggest-edit').addEventListener('click', () => {
+        const src = document.getElementById('source-input').value.trim();
+        if (!src) return showToast('Enter English text first.');
+        document.getElementById('sug-src').value = src;
+        document.getElementById('sug-tgt').value = state.lastTranslation.map(t => t.out).join('');
+        modal.classList.remove('hidden');
+      });
+      const closeModal = () => modal.classList.add('hidden');
+      document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+      document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+      document.getElementById('btn-submit-sug').addEventListener('click', async () => {
+        const src = document.getElementById('sug-src').value.trim();
+        const tgt = document.getElementById('sug-tgt').value.trim();
+        const note = document.getElementById('sug-note').value.trim();
+        if (!tgt) return showToast('Enter a suggested translation.');
+        if (CONFIG.correctionEndpoint) {
+          try {
+            const res = await fetch(CONFIG.correctionEndpoint, {
+              method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ source: src, suggestion: tgt, note })
+            });
+            if (res.ok) { closeModal(); return showToast('Suggestion submitted!'); }
+          } catch (e) {}
+        }
+        if (CONFIG.githubRepo) {
+          const title = encodeURIComponent(`[En->Pacha Edit] ${src.slice(0, 60)}`);
+          const body = encodeURIComponent(`**English:** ${src}\n**Suggested Pacha Malayalam:** ${tgt}\n**Notes:** ${note}`);
+          window.open(`https://github.com/${CONFIG.githubRepo}/issues/new?title=${title}&body=${body}`, '_blank');
+          closeModal();
+          return;
+        }
+        closeModal();
+        showToast('Saved locally (configure CONFIG.correctionEndpoint or CONFIG.githubRepo to submit).');
+      });
+    });
+  </script>
+</body>
+</html>
