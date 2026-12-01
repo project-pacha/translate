@@ -1312,15 +1312,31 @@
           continue;
         }
         const words = block.items.filter(t => t.type !== 'punct');
-        const isVerbTok = t => (t.entry && t.entry.pos === 'ക്രിയ') || (t.chain && t.chain.some(c => c.startsWith('verb_')));
+        const EN_AUX_VERBS = new Set(['be', 'am', 'is', 'are', 'was', 'were', 'have', 'has', 'had', 'do', 'does', 'did']);
+        const ML_COPULA_FINITE = new Set(['ആണ്', 'ആകുന്നു', 'ആയി', 'ഉണ്ട്', 'ഉണ്ടായിരുന്നു', 'ഇല്ല', 'അല്ല']);
+        const isVerbTok = t =>
+          (t.entry && t.entry.pos === 'ക്രിയ') ||
+          (t.chain && t.chain.some(c => c.startsWith('verb_'))) ||
+          EN_AUX_VERBS.has(t.lemma) ||
+          EN_AUX_VERBS.has((t.raw || '').toLowerCase()) ||
+          ML_COPULA_FINITE.has(t.out);
+
         const vIdx = words.findIndex(isVerbTok);
 
         if (vIdx >= 0 && vIdx < words.length - 1) {
-          // SVO -> SOV: [Subject tokens before verb] + [Object / PP / Adv tokens after verb] + [Verb]
+          // Handle auxiliary + main verb (e.g. "He is going there" -> drop redundant aux 'is' before main verb, or group verb cluster)
+          let vEnd = vIdx + 1;
+          while (vEnd < words.length && isVerbTok(words[vEnd]) && !(words[vEnd].chain || []).includes('verb_inf')) {
+            vEnd++;
+          }
           const subj = words.slice(0, vIdx);
-          const objAndAdj = words.slice(vIdx + 1);
-          const verb = words[vIdx];
-          const sovWords = [...subj, ...objAndAdj, verb];
+          const verbCluster = words.slice(vIdx, vEnd);
+          const objAndAdj = words.slice(vEnd);
+          // If aux 'be'/'do' precedes a finite main verb, keep only the main verb(s) at clause end
+          const finalVerbs = (verbCluster.length > 1 && EN_AUX_VERBS.has(verbCluster[0].lemma))
+            ? verbCluster.slice(1)
+            : verbCluster;
+          const sovWords = [...subj, ...objAndAdj, ...finalVerbs];
           // Preserve leading/trailing whitespace if any
           const hasLeadWs = block.items[0] && block.items[0].type === 'punct' && /^\s+$/.test(block.items[0].raw);
           const hasTrailWs = block.items[block.items.length - 1] && block.items[block.items.length - 1].type === 'punct' && /^\s+$/.test(block.items[block.items.length - 1].raw);
