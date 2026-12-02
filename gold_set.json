@@ -1,0 +1,1402 @@
+[
+  {
+    "id": 1,
+    "category": "core_bug",
+    "en": "He lives in the big house",
+    "expected": "അവൻ വലിയ വീട്ടിൽ കഴിയുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 2,
+    "category": "core_bug",
+    "en": "The mother of the child ate",
+    "expected": "കുട്ടിയുടെ അമ്മ തിന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 3,
+    "category": "core_bug",
+    "en": "The man who saw the tree is here",
+    "expected": "മരം കണ്ട ആൾ ഇവിടെയാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 4,
+    "category": "core_bug",
+    "en": "I like water",
+    "expected": "എനിക്ക് വെള്ളം പിടിക്കും",
+    "mode": "exact"
+  },
+  {
+    "id": 5,
+    "category": "core_bug",
+    "en": "I want the book",
+    "expected": "എനിക്ക് ചുവടി വേണം",
+    "mode": "exact"
+  },
+  {
+    "id": 6,
+    "category": "core_bug",
+    "en": "Give me water",
+    "expected": "എനിക്ക് വെള്ളം തരൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 7,
+    "category": "core_bug",
+    "en": "Did you see the river?",
+    "expected": "നിങ്ങൾ പുഴ കണ്ടോ?",
+    "mode": "exact"
+  },
+  {
+    "id": 8,
+    "category": "core_bug",
+    "en": "What is your name?",
+    "expected": "നിങ്ങളുടെ പേര് എന്താണ്?",
+    "mode": "exact"
+  },
+  {
+    "id": 9,
+    "category": "core_bug",
+    "en": "If it rains, we will not go",
+    "expected": "മഴ പെയ്താൽ, നമ്മൾ പോകില്ല",
+    "mode": "exact"
+  },
+  {
+    "id": 10,
+    "category": "core_bug",
+    "en": "He said that he knew the truth",
+    "expected": "അവൻ അവന് നേര് അറിയാമായിരുന്നു എന്ന് പറഞ്ഞു",
+    "mode": "exact"
+  },
+  {
+    "id": 11,
+    "category": "core_bug",
+    "en": "I am happy",
+    "expected": "എനിക്ക് പേരിമ്പമുണ്ട്",
+    "mode": "exact"
+  },
+  {
+    "id": 12,
+    "category": "core_bug",
+    "en": "Look at the stars",
+    "expected": "വിണ്മീനുകളെ നോക്കൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 13,
+    "category": "sample",
+    "en": "The sun shines in the sky",
+    "expected": "ഞായർ വാനിൽ മിന്നുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 14,
+    "category": "sample",
+    "en": "Children will go to the house",
+    "expected": "കുട്ടികൾ വീട്ടിലേക്ക് പോകും",
+    "mode": "exact"
+  },
+  {
+    "id": 15,
+    "category": "sample",
+    "en": "Children went to the river without fear",
+    "expected": "കുട്ടികൾ പുഴയിലേക്ക് പേടിയില്ലാതെ പോയി",
+    "mode": "exact"
+  },
+  {
+    "id": 16,
+    "category": "np_adj_case",
+    "en": "She lives in the small house",
+    "expected": "അവൾ ചെറിയ വീട്ടിൽ കഴിയുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 17,
+    "category": "np_adj_case",
+    "en": "We went to the big forest",
+    "expected": "നമ്മൾ വലിയ കാട്ടിലേക്ക് പോയി",
+    "mode": "exact"
+  },
+  {
+    "id": 18,
+    "category": "np_adj_case",
+    "en": "The child came from the old village",
+    "expected": "കുട്ടി പഴയ ഊരിൽനിന്ന് വന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 19,
+    "category": "np_adj_case",
+    "en": "He saw the beautiful flower",
+    "expected": "അവൻ അഴകുള്ള പൂവ് കണ്ടു",
+    "mode": "exact"
+  },
+  {
+    "id": 20,
+    "category": "np_adj_case",
+    "en": "They walk on the new road",
+    "expected": "അവർ പുതിയ വഴിയിൽ നടക്കുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 21,
+    "category": "np_adj_case",
+    "en": "I read the good book",
+    "expected": "ഞാൻ നല്ല ചുവടി വായിക്കുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 22,
+    "category": "np_adj_case",
+    "en": "The bird sits on the big tree",
+    "expected": "പറവ വലിയ മരത്തിൽ ഇരിക്കുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 23,
+    "category": "np_adj_case",
+    "en": "She drank cold water",
+    "expected": "കുടിച്ചു",
+    "mode": "contains"
+  },
+  {
+    "id": 24,
+    "category": "np_adj_case",
+    "en": "He wrote a new word",
+    "expected": "അവൻ ഒരു പുതിയ ചൊല്ല് എഴുതി",
+    "mode": "exact"
+  },
+  {
+    "id": 25,
+    "category": "np_adj_case",
+    "en": "Children play in the big village",
+    "expected": "കുട്ടികൾ വലിയ ഊരിൽ കളിക്കുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 26,
+    "category": "np_adj_case",
+    "en": "The king lives in the big house",
+    "expected": "മന്നൻ വലിയ വീട്ടിൽ കഴിയുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 27,
+    "category": "np_adj_case",
+    "en": "We saw the bright star",
+    "expected": "കണ്ടു",
+    "mode": "contains"
+  },
+  {
+    "id": 28,
+    "category": "np_adj_case",
+    "en": "The cow walked to the green forest",
+    "expected": "നടന്നു",
+    "mode": "contains"
+  },
+  {
+    "id": 29,
+    "category": "np_adj_case",
+    "en": "He came with a good friend",
+    "expected": "അവൻ ഒരു നല്ല തോഴനുമായി വന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 30,
+    "category": "np_adj_case",
+    "en": "They went to the old house",
+    "expected": "അവർ പഴയ വീട്ടിലേക്ക് പോയി",
+    "mode": "exact"
+  },
+  {
+    "id": 31,
+    "category": "np_adj_case",
+    "en": "I live in the new house",
+    "expected": "ഞാൻ പുതിയ വീട്ടിൽ കഴിയുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 32,
+    "category": "np_adj_case",
+    "en": "She looked at the big mountain",
+    "expected": "അവൾ വലിയ മലയെ നോക്കി",
+    "mode": "exact"
+  },
+  {
+    "id": 33,
+    "category": "np_adj_case",
+    "en": "The fish swims in the deep sea",
+    "expected": "കടലിൽ",
+    "mode": "contains"
+  },
+  {
+    "id": 34,
+    "category": "np_adj_case",
+    "en": "He sleeps in the small house",
+    "expected": "അവൻ ചെറിയ വീട്ടിൽ ഉറങ്ങുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 35,
+    "category": "np_adj_case",
+    "en": "We walked from the big river",
+    "expected": "നമ്മൾ വലിയ പുഴയിൽനിന്ന് നടന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 36,
+    "category": "np_adj_case",
+    "en": "The child ran to the mother",
+    "expected": "കുട്ടി അമ്മയിലേക്ക് ഓടി",
+    "mode": "exact"
+  },
+  {
+    "id": 37,
+    "category": "np_adj_case",
+    "en": "She gave a beautiful flower",
+    "expected": "അവൾ ഒരു അഴകുള്ള പൂവ് കൊടുത്തു",
+    "mode": "exact"
+  },
+  {
+    "id": 38,
+    "category": "np_adj_case",
+    "en": "He took the old book",
+    "expected": "അവൻ പഴയ ചുവടി എടുത്തു",
+    "mode": "exact"
+  },
+  {
+    "id": 39,
+    "category": "np_adj_case",
+    "en": "They speak good words",
+    "expected": "അവർ നല്ല ചൊല്ലുകൾ പറയുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 40,
+    "category": "np_adj_case",
+    "en": "I see the big sky",
+    "expected": "ഞാൻ വലിയ വാനം കാണുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 41,
+    "category": "genitive_of",
+    "en": "The friend of the king came",
+    "expected": "കോനിന്റെ തോഴൻ വന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 42,
+    "category": "genitive_of",
+    "en": "The child of the woman slept",
+    "expected": "പെണ്ണിന്റെ കുട്ടി ഉറങ്ങി",
+    "mode": "exact"
+  },
+  {
+    "id": 43,
+    "category": "genitive_of",
+    "en": "The water of the river is good",
+    "expected": "പുഴയുടെ വെള്ളം നല്ലതാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 44,
+    "category": "genitive_of",
+    "en": "He saw the house of the friend",
+    "expected": "അവൻ തോഴന്റെ വീട് കണ്ടു",
+    "mode": "exact"
+  },
+  {
+    "id": 45,
+    "category": "genitive_of",
+    "en": "She read the book of the child",
+    "expected": "അവൾ കുട്ടിയുടെ ചുവടി വായിച്ചു",
+    "mode": "exact"
+  },
+  {
+    "id": 46,
+    "category": "genitive_of",
+    "en": "We went to the house of the mother",
+    "expected": "നമ്മൾ അമ്മയുടെ വീട്ടിലേക്ക് പോയി",
+    "mode": "exact"
+  },
+  {
+    "id": 47,
+    "category": "genitive_of",
+    "en": "They live in the village of the king",
+    "expected": "അവർ മന്നന്റെ ഊരിൽ കഴിയുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 48,
+    "category": "genitive_of",
+    "en": "The flower of the tree fell",
+    "expected": "മരത്തിന്റെ പൂവ്",
+    "mode": "contains"
+  },
+  {
+    "id": 49,
+    "category": "genitive_of",
+    "en": "The light of the sun shines",
+    "expected": "ഞായറിന്റെ വെളിച്ചം മിന്നുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 50,
+    "category": "genitive_of",
+    "en": "The light of the moon is beautiful",
+    "expected": "തിങ്കളിന്റെ വെളിച്ചം അഴകുള്ളതാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 51,
+    "category": "genitive_of",
+    "en": "The eye of the cow is big",
+    "expected": "പശുവിന്റെ കണ്ണ് വലിയതാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 52,
+    "category": "genitive_of",
+    "en": "The name of the river is good",
+    "expected": "പുഴയുടെ പേര് നല്ലതാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 53,
+    "category": "genitive_of",
+    "en": "He knows the truth of the word",
+    "expected": "അവന് ചൊല്ലിന്റെ വായ്മ അറിയാം",
+    "mode": "exact"
+  },
+  {
+    "id": 54,
+    "category": "genitive_of",
+    "en": "She heard the voice of the child",
+    "expected": "കുട്ടിയുടെ",
+    "mode": "contains"
+  },
+  {
+    "id": 55,
+    "category": "genitive_of",
+    "en": "I like the color of the flower",
+    "expected": "പൂവിന്റെ",
+    "mode": "contains"
+  },
+  {
+    "id": 56,
+    "category": "genitive_of",
+    "en": "The hand of the child is small",
+    "expected": "കുട്ടിയുടെ കൈ ചെറിയതാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 57,
+    "category": "genitive_of",
+    "en": "We walked to the edge of the sea",
+    "expected": "കടലിന്റെ",
+    "mode": "contains"
+  },
+  {
+    "id": 58,
+    "category": "genitive_of",
+    "en": "The mother of the friend is here",
+    "expected": "തോഴന്റെ അമ്മ ഇവിടെയാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 59,
+    "category": "genitive_of",
+    "en": "The book of the man is new",
+    "expected": "ആളിന്റെ ചുവടി പുതിയതാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 60,
+    "category": "genitive_of",
+    "en": "He spoke about the law of the land",
+    "expected": "അവൻ നിലത്തിന്റെ ചട്ടത്തെക്കുറിച്ച് പറഞ്ഞു",
+    "mode": "exact"
+  },
+  {
+    "id": 61,
+    "category": "relative_clause",
+    "en": "The child who saw the bird is here",
+    "expected": "പറവയെ കണ്ട കുട്ടി ഇവിടെയാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 62,
+    "category": "relative_clause",
+    "en": "The woman who came here is my mother",
+    "expected": "ഇവിടെ വന്ന പെൺ എന്റെ അമ്മയാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 63,
+    "category": "relative_clause",
+    "en": "The man who went to the river returned",
+    "expected": "പുഴയിലേക്ക് പോയ ആൾ",
+    "mode": "contains"
+  },
+  {
+    "id": 64,
+    "category": "relative_clause",
+    "en": "The book that I read is good",
+    "expected": "ചുവടി നല്ലതാണ്",
+    "mode": "contains"
+  },
+  {
+    "id": 65,
+    "category": "relative_clause",
+    "en": "The tree which fell was big",
+    "expected": "മരം",
+    "mode": "contains"
+  },
+  {
+    "id": 66,
+    "category": "relative_clause",
+    "en": "The child who drank water slept",
+    "expected": "വെള്ളം കുടിച്ച കുട്ടി ഉറങ്ങി",
+    "mode": "exact"
+  },
+  {
+    "id": 67,
+    "category": "relative_clause",
+    "en": "The friend who gave the book came",
+    "expected": "ചുവടി കൊടുത്ത തോഴൻ വന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 68,
+    "category": "relative_clause",
+    "en": "The cow that ate food is here",
+    "expected": "തീൻ തിന്ന പശു ഇവിടെയാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 69,
+    "category": "relative_clause",
+    "en": "The bird which sang flew",
+    "expected": "പാടിയ പറവ",
+    "mode": "contains"
+  },
+  {
+    "id": 70,
+    "category": "relative_clause",
+    "en": "The man who knows the truth spoke",
+    "expected": "വായ്മ അറിഞ്ഞ ആൾ പറഞ്ഞു",
+    "mode": "exact"
+  },
+  {
+    "id": 71,
+    "category": "relative_clause",
+    "en": "I saw the child who ran",
+    "expected": "ഞാൻ ഓടിയ കുട്ടിയെ കണ്ടു",
+    "mode": "exact"
+  },
+  {
+    "id": 72,
+    "category": "relative_clause",
+    "en": "She read the book that he wrote",
+    "expected": "ചുവടി വായിച്ചു",
+    "mode": "contains"
+  },
+  {
+    "id": 73,
+    "category": "relative_clause",
+    "en": "We went to the house which he built",
+    "expected": "വീട്ടിലേക്ക് പോയി",
+    "mode": "contains"
+  },
+  {
+    "id": 74,
+    "category": "relative_clause",
+    "en": "The star which shines is beautiful",
+    "expected": "മിന്നിയ വിൺമീൻ അഴകുള്ളതാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 75,
+    "category": "relative_clause",
+    "en": "The person who lives here is happy",
+    "expected": "ഇവിടെ വാണ ആൾ പേരിമ്പമുള്ളവനാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 76,
+    "category": "dative_subject",
+    "en": "I have a house",
+    "expected": "എനിക്ക് ഒരു വീട് ഉണ്ട്",
+    "mode": "exact"
+  },
+  {
+    "id": 77,
+    "category": "dative_subject",
+    "en": "I have a book",
+    "expected": "എനിക്ക് ഒരു ചുവടി ഉണ്ട്",
+    "mode": "exact"
+  },
+  {
+    "id": 78,
+    "category": "dative_subject",
+    "en": "She has a cow",
+    "expected": "അവൾക്ക് ഒരു പശു ഉണ്ട്",
+    "mode": "exact"
+  },
+  {
+    "id": 79,
+    "category": "dative_subject",
+    "en": "He had a friend",
+    "expected": "അവന് ഒരു തോഴൻ ഉണ്ടായിരുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 80,
+    "category": "dative_subject",
+    "en": "We have water",
+    "expected": "നമ്മൾക്ക് വെള്ളം ഉണ്ട്",
+    "mode": "exact"
+  },
+  {
+    "id": 81,
+    "category": "dative_subject",
+    "en": "They have no fear",
+    "expected": "ഉണ്ട്",
+    "mode": "contains"
+  },
+  {
+    "id": 82,
+    "category": "dative_subject",
+    "en": "I do not have a book",
+    "expected": "എനിക്ക് ഒരു ചുവടി ഇല്ല",
+    "mode": "exact"
+  },
+  {
+    "id": 83,
+    "category": "dative_subject",
+    "en": "I want water",
+    "expected": "എനിക്ക് വെള്ളം വേണം",
+    "mode": "exact"
+  },
+  {
+    "id": 84,
+    "category": "dative_subject",
+    "en": "She wants a flower",
+    "expected": "അവൾക്ക് ഒരു പൂവ് വേണം",
+    "mode": "exact"
+  },
+  {
+    "id": 85,
+    "category": "dative_subject",
+    "en": "He wanted food",
+    "expected": "അവന് തീൻ വേണമായിരുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 86,
+    "category": "dative_subject",
+    "en": "We do not want fear",
+    "expected": "നമ്മൾക്ക് പേടി വേണ്ട",
+    "mode": "exact"
+  },
+  {
+    "id": 87,
+    "category": "dative_subject",
+    "en": "I need water",
+    "expected": "എനിക്ക് വെള്ളം വേണം",
+    "mode": "exact"
+  },
+  {
+    "id": 88,
+    "category": "dative_subject",
+    "en": "They need a house",
+    "expected": "അവർക്ക് ഒരു വീട് വേണം",
+    "mode": "exact"
+  },
+  {
+    "id": 89,
+    "category": "dative_subject",
+    "en": "She likes flowers",
+    "expected": "അവൾക്ക് പൂവുകൾ ഇഷ്ടമാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 90,
+    "category": "dative_subject",
+    "en": "He likes the river",
+    "expected": "അവന് പുഴ ഇഷ്ടമാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 91,
+    "category": "dative_subject",
+    "en": "I do not like darkness",
+    "expected": "എനിക്ക് ഇരുട്ട് ഇഷ്ടമല്ല",
+    "mode": "exact"
+  },
+  {
+    "id": 92,
+    "category": "dative_subject",
+    "en": "I know the truth",
+    "expected": "എനിക്ക് വായ്മ അറിയാം",
+    "mode": "exact"
+  },
+  {
+    "id": 93,
+    "category": "dative_subject",
+    "en": "She knows my name",
+    "expected": "അവൾക്ക് എന്റെ പേര് അറിയാം",
+    "mode": "exact"
+  },
+  {
+    "id": 94,
+    "category": "dative_subject",
+    "en": "He does not know the way",
+    "expected": "അവന് വഴി അറിയില്ല",
+    "mode": "exact"
+  },
+  {
+    "id": 95,
+    "category": "dative_subject",
+    "en": "We knew the truth",
+    "expected": "നമ്മൾക്ക് വായ്മ അറിയാമായിരുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 96,
+    "category": "imperative_obj_pron",
+    "en": "Give me the book",
+    "expected": "എനിക്ക് ചുവടി കൊടുക്കൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 97,
+    "category": "imperative_obj_pron",
+    "en": "Give him water",
+    "expected": "അവന് വെള്ളം കൊടുക്കൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 98,
+    "category": "imperative_obj_pron",
+    "en": "Give her a flower",
+    "expected": "അവൾക്ക് ഒരു പൂവ് കൊടുക്കൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 99,
+    "category": "imperative_obj_pron",
+    "en": "Give us food",
+    "expected": "ഞങ്ങൾക്ക് തീൻ കൊടുക്കൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 100,
+    "category": "imperative_obj_pron",
+    "en": "Give them water",
+    "expected": "അവർക്ക് വെള്ളം കൊടുക്കൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 101,
+    "category": "imperative_obj_pron",
+    "en": "Look at the moon",
+    "expected": "തിങ്കളിനെ നോക്കൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 102,
+    "category": "imperative_obj_pron",
+    "en": "Look at the sky",
+    "expected": "വാനത്തെ നോക്കൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 103,
+    "category": "imperative_obj_pron",
+    "en": "Look at me",
+    "expected": "എന്നെ നോക്കൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 104,
+    "category": "imperative_obj_pron",
+    "en": "See the tree",
+    "expected": "മരം കാണൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 105,
+    "category": "imperative_obj_pron",
+    "en": "Come here",
+    "expected": "ഇവിടെ വരൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 106,
+    "category": "imperative_obj_pron",
+    "en": "Go to the house",
+    "expected": "വീട്ടിലേക്ക് പോകൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 107,
+    "category": "imperative_obj_pron",
+    "en": "Drink water",
+    "expected": "വെള്ളം കുടിക്കൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 108,
+    "category": "imperative_obj_pron",
+    "en": "Eat food",
+    "expected": "തീൻ തിന്നൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 109,
+    "category": "imperative_obj_pron",
+    "en": "Read the book",
+    "expected": "ചുവടി വായിക്കൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 110,
+    "category": "imperative_obj_pron",
+    "en": "Write a word",
+    "expected": "ഒരു ചൊല്ല് എഴുതൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 111,
+    "category": "imperative_obj_pron",
+    "en": "Speak the truth",
+    "expected": "വായ്മ പറയൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 112,
+    "category": "imperative_obj_pron",
+    "en": "Do not go",
+    "expected": "പോകരുത്",
+    "mode": "exact"
+  },
+  {
+    "id": 113,
+    "category": "imperative_obj_pron",
+    "en": "Do not fear",
+    "expected": "അരുത്",
+    "mode": "contains"
+  },
+  {
+    "id": 114,
+    "category": "imperative_obj_pron",
+    "en": "Tell me the truth",
+    "expected": "എനിക്ക് വായ്മ പറയൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 115,
+    "category": "imperative_obj_pron",
+    "en": "Sit here",
+    "expected": "ഇവിടെ ഇരിക്കൂ",
+    "mode": "exact"
+  },
+  {
+    "id": 116,
+    "category": "questions",
+    "en": "Did he go to the house?",
+    "expected": "അവൻ വീട്ടിലേക്ക് പോയോ?",
+    "mode": "exact"
+  },
+  {
+    "id": 117,
+    "category": "questions",
+    "en": "Did she eat food?",
+    "expected": "അവൾ തീൻ തിന്നോ?",
+    "mode": "exact"
+  },
+  {
+    "id": 118,
+    "category": "questions",
+    "en": "Did they see the star?",
+    "expected": "അവർ വിൺമീൻ കണ്ടോ?",
+    "mode": "exact"
+  },
+  {
+    "id": 119,
+    "category": "questions",
+    "en": "Do you like water?",
+    "expected": "നിങ്ങൾക്ക് വെള്ളം ഇഷ്ടമാണോ?",
+    "mode": "exact"
+  },
+  {
+    "id": 120,
+    "category": "questions",
+    "en": "Do you have a book?",
+    "expected": "നിങ്ങൾക്ക് ഒരു ചുവടി ഉണ്ടോ?",
+    "mode": "exact"
+  },
+  {
+    "id": 121,
+    "category": "questions",
+    "en": "Do you know my name?",
+    "expected": "നിങ്ങൾക്ക് എന്റെ പേര് അറിയാമോ?",
+    "mode": "exact"
+  },
+  {
+    "id": 122,
+    "category": "questions",
+    "en": "Will you come here?",
+    "expected": "നിങ്ങൾ ഇവിടെ വരുമോ?",
+    "mode": "exact"
+  },
+  {
+    "id": 123,
+    "category": "questions",
+    "en": "Can you read the book?",
+    "expected": "മോ?",
+    "mode": "contains"
+  },
+  {
+    "id": 124,
+    "category": "questions",
+    "en": "Is he here?",
+    "expected": "അവൻ ഇവിടെയാണോ?",
+    "mode": "exact"
+  },
+  {
+    "id": 125,
+    "category": "questions",
+    "en": "Is she happy?",
+    "expected": "അവൾ പേരിമ്പമുള്ളവളാണോ?",
+    "mode": "exact"
+  },
+  {
+    "id": 126,
+    "category": "questions",
+    "en": "Is the water good?",
+    "expected": "വെള്ളം നല്ലതാണോ?",
+    "mode": "exact"
+  },
+  {
+    "id": 127,
+    "category": "questions",
+    "en": "What is this?",
+    "expected": "ഇത് എന്താണ്?",
+    "mode": "exact"
+  },
+  {
+    "id": 128,
+    "category": "questions",
+    "en": "What is that?",
+    "expected": "അത് എന്താണ്?",
+    "mode": "exact"
+  },
+  {
+    "id": 129,
+    "category": "questions",
+    "en": "Who is he?",
+    "expected": "അവൻ ആരാണ്?",
+    "mode": "exact"
+  },
+  {
+    "id": 130,
+    "category": "questions",
+    "en": "Who is she?",
+    "expected": "അവൾ ആരാണ്?",
+    "mode": "exact"
+  },
+  {
+    "id": 131,
+    "category": "questions",
+    "en": "Where did he go?",
+    "expected": "അവൻ എവിടെ പോയി?",
+    "mode": "exact"
+  },
+  {
+    "id": 132,
+    "category": "questions",
+    "en": "Where is the house?",
+    "expected": "വീട് എവിടെയാണ്?",
+    "mode": "exact"
+  },
+  {
+    "id": 133,
+    "category": "questions",
+    "en": "When did you come?",
+    "expected": "നിങ്ങൾ എപ്പോൾ വന്നു?",
+    "mode": "exact"
+  },
+  {
+    "id": 134,
+    "category": "questions",
+    "en": "Why did he go?",
+    "expected": "അവൻ എന്തുകൊണ്ട് പോയി?",
+    "mode": "exact"
+  },
+  {
+    "id": 135,
+    "category": "questions",
+    "en": "How did she know?",
+    "expected": "അവൾ എങ്ങനെ അറിഞ്ഞു?",
+    "mode": "exact"
+  },
+  {
+    "id": 136,
+    "category": "cond_neg_modal",
+    "en": "If you come, I will go",
+    "expected": "നിങ്ങൾ വന്നാൽ, ഞാൻ പോകും",
+    "mode": "exact"
+  },
+  {
+    "id": 137,
+    "category": "cond_neg_modal",
+    "en": "If he sees the tree, he will come",
+    "expected": "അവൻ മരം കണ്ടാൽ, അവൻ വരും",
+    "mode": "exact"
+  },
+  {
+    "id": 138,
+    "category": "cond_neg_modal",
+    "en": "If we go, they will not come",
+    "expected": "നമ്മൾ പോയാൽ, അവർ വരില്ല",
+    "mode": "exact"
+  },
+  {
+    "id": 139,
+    "category": "cond_neg_modal",
+    "en": "When the sun shines, flowers bloom",
+    "expected": "ഞായർ മിന്നുമ്പോൾ",
+    "mode": "contains"
+  },
+  {
+    "id": 140,
+    "category": "cond_neg_modal",
+    "en": "When he came, I slept",
+    "expected": "അവൻ വന്നപ്പോൾ, ഞാൻ ഉറങ്ങി",
+    "mode": "exact"
+  },
+  {
+    "id": 141,
+    "category": "cond_neg_modal",
+    "en": "She will not go",
+    "expected": "അവൾ പോകില്ല",
+    "mode": "exact"
+  },
+  {
+    "id": 142,
+    "category": "cond_neg_modal",
+    "en": "He did not see the tree",
+    "expected": "അവൻ മരം കണ്ടില്ല",
+    "mode": "exact"
+  },
+  {
+    "id": 143,
+    "category": "cond_neg_modal",
+    "en": "They did not come",
+    "expected": "അവർ വന്നില്ല",
+    "mode": "exact"
+  },
+  {
+    "id": 144,
+    "category": "cond_neg_modal",
+    "en": "I cannot go",
+    "expected": "ഞാൻ പോകില്ല",
+    "mode": "exact"
+  },
+  {
+    "id": 145,
+    "category": "cond_neg_modal",
+    "en": "We must go",
+    "expected": "നമ്മൾ പോകണം",
+    "mode": "exact"
+  },
+  {
+    "id": 146,
+    "category": "cond_neg_modal",
+    "en": "You must not go",
+    "expected": "നിങ്ങൾ പോകരുത്",
+    "mode": "exact"
+  },
+  {
+    "id": 147,
+    "category": "cond_neg_modal",
+    "en": "She should read the book",
+    "expected": "അവൾ ചുവടി വായിക്കണം",
+    "mode": "exact"
+  },
+  {
+    "id": 148,
+    "category": "cond_neg_modal",
+    "en": "He can sing",
+    "expected": "അവൻ പാടാം",
+    "mode": "exact"
+  },
+  {
+    "id": 149,
+    "category": "cond_neg_modal",
+    "en": "They will read the book",
+    "expected": "അവർ ചുവടി വായിക്കും",
+    "mode": "exact"
+  },
+  {
+    "id": 150,
+    "category": "cond_neg_modal",
+    "en": "I did not eat",
+    "expected": "ഞാൻ തിന്നില്ല",
+    "mode": "exact"
+  },
+  {
+    "id": 151,
+    "category": "cond_neg_modal",
+    "en": "He does not live here",
+    "expected": "അവൻ ഇവിടെ കഴിയില്ല",
+    "mode": "exact"
+  },
+  {
+    "id": 152,
+    "category": "cond_neg_modal",
+    "en": "Because it rained, we stayed",
+    "expected": "പെയ്തതിനാൽ",
+    "mode": "contains"
+  },
+  {
+    "id": 153,
+    "category": "cond_neg_modal",
+    "en": "Although he came, she went",
+    "expected": "വന്നിട്ടും",
+    "mode": "contains"
+  },
+  {
+    "id": 154,
+    "category": "cond_neg_modal",
+    "en": "He is not a king",
+    "expected": "അയാൾ ഒരു മന്നനല്ല",
+    "mode": "exact"
+  },
+  {
+    "id": 155,
+    "category": "cond_neg_modal",
+    "en": "She is not happy",
+    "expected": "അവൾ പേരിമ്പമുള്ളവളല്ല",
+    "mode": "exact"
+  },
+  {
+    "id": 156,
+    "category": "quotative",
+    "en": "She said that he went",
+    "expected": "അവൾ അവൻ പോയി എന്ന് പറഞ്ഞു",
+    "mode": "exact"
+  },
+  {
+    "id": 157,
+    "category": "quotative",
+    "en": "He said that the water is good",
+    "expected": "അവൻ വെള്ളം നല്ലതാണ് എന്ന് പറഞ്ഞു",
+    "mode": "exact"
+  },
+  {
+    "id": 158,
+    "category": "quotative",
+    "en": "I think that she is happy",
+    "expected": "ഞാൻ അവൾ പേരിമ്പമുള്ളവളാണ് എന്ന് കരുതുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 159,
+    "category": "quotative",
+    "en": "He said that he saw the river",
+    "expected": "അവൻ അവൻ പുഴ കണ്ടു എന്ന് പറഞ്ഞു",
+    "mode": "exact"
+  },
+  {
+    "id": 160,
+    "category": "quotative",
+    "en": "They said that they will come",
+    "expected": "അവർ അവർ വരും എന്ന് പറഞ്ഞു",
+    "mode": "exact"
+  },
+  {
+    "id": 161,
+    "category": "quotative",
+    "en": "She knows that he is here",
+    "expected": "എന്ന്",
+    "mode": "contains"
+  },
+  {
+    "id": 162,
+    "category": "quotative",
+    "en": "He thinks that the book is new",
+    "expected": "അവൻ ചുവടി പുതിയതാണ് എന്ന് നിനയ്ക്കുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 163,
+    "category": "quotative",
+    "en": "I said that I want water",
+    "expected": "ഞാൻ എനിക്ക് വെള്ളം വേണം എന്ന് പറഞ്ഞു",
+    "mode": "exact"
+  },
+  {
+    "id": 164,
+    "category": "quotative",
+    "en": "We heard that the king came",
+    "expected": "നമ്മൾ മന്നൻ വന്നു എന്ന് കേട്ടു",
+    "mode": "exact"
+  },
+  {
+    "id": 165,
+    "category": "quotative",
+    "en": "She said that she likes flowers",
+    "expected": "അവൾ അവൾക്ക് പൂവുകൾ പിടിക്കും എന്ന് പറഞ്ഞു",
+    "mode": "exact"
+  },
+  {
+    "id": 166,
+    "category": "copula_exist",
+    "en": "He is a king",
+    "expected": "അയാൾ ഒരു മന്നനാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 167,
+    "category": "copula_exist",
+    "en": "She is a mother",
+    "expected": "അവൾ ഒരു അമ്മയാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 168,
+    "category": "copula_exist",
+    "en": "This is a book",
+    "expected": "ഇത് ഒരു ചുവടിയാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 169,
+    "category": "copula_exist",
+    "en": "That is a tree",
+    "expected": "അത് ഒരു മരമാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 170,
+    "category": "copula_exist",
+    "en": "He is in the house",
+    "expected": "അവൻ വീട്ടിൽ ഉണ്ട്",
+    "mode": "exact"
+  },
+  {
+    "id": 171,
+    "category": "copula_exist",
+    "en": "The book is in the house",
+    "expected": "ചുവടി വീട്ടിൽ ഉണ്ട്",
+    "mode": "exact"
+  },
+  {
+    "id": 172,
+    "category": "copula_exist",
+    "en": "Water is in the river",
+    "expected": "വെള്ളം പുഴയിൽ ഉണ്ട്",
+    "mode": "exact"
+  },
+  {
+    "id": 173,
+    "category": "copula_exist",
+    "en": "The bird is on the tree",
+    "expected": "പറവ മരത്തിൽ ഉണ്ട്",
+    "mode": "exact"
+  },
+  {
+    "id": 174,
+    "category": "copula_exist",
+    "en": "The child is happy",
+    "expected": "കുട്ടി പേരിമ്പമുള്ളവനാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 175,
+    "category": "copula_exist",
+    "en": "The flower is beautiful",
+    "expected": "പൂവ് അഴകുള്ളതാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 176,
+    "category": "copula_exist",
+    "en": "The sky is big",
+    "expected": "വാനം വലിയതാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 177,
+    "category": "copula_exist",
+    "en": "The house is small",
+    "expected": "വീട് ചെറിയതാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 178,
+    "category": "copula_exist",
+    "en": "We are happy",
+    "expected": "നമ്മൾ  പേരിമ്പമുള്ളവരാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 179,
+    "category": "copula_exist",
+    "en": "They are here",
+    "expected": "അവർ ഇവിടെയാണ്",
+    "mode": "exact"
+  },
+  {
+    "id": 180,
+    "category": "copula_exist",
+    "en": "The king was in the village",
+    "expected": "മന്നൻ ഊരിൽ ഉണ്ടായിരുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 181,
+    "category": "num_inf_prep",
+    "en": "two houses",
+    "expected": "രണ്ട് വീട്",
+    "mode": "exact"
+  },
+  {
+    "id": 182,
+    "category": "num_inf_prep",
+    "en": "three trees",
+    "expected": "മൂന്ന് മരം",
+    "mode": "exact"
+  },
+  {
+    "id": 183,
+    "category": "num_inf_prep",
+    "en": "five stars",
+    "expected": "അഞ്ച് വിൺമീൻ",
+    "mode": "exact"
+  },
+  {
+    "id": 184,
+    "category": "num_inf_prep",
+    "en": "one book",
+    "expected": "ഒരു ചുവടി",
+    "mode": "exact"
+  },
+  {
+    "id": 185,
+    "category": "num_inf_prep",
+    "en": "He went to see the river",
+    "expected": "കാണാൻ",
+    "mode": "contains"
+  },
+  {
+    "id": 186,
+    "category": "num_inf_prep",
+    "en": "I want to eat food",
+    "expected": "തിന്നാൻ",
+    "mode": "contains"
+  },
+  {
+    "id": 187,
+    "category": "num_inf_prep",
+    "en": "She came to read the book",
+    "expected": "വായിക്കാൻ",
+    "mode": "contains"
+  },
+  {
+    "id": 188,
+    "category": "num_inf_prep",
+    "en": "He runs like wind",
+    "expected": "അവൻ കാറ്റുപോലെ ഓടുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 189,
+    "category": "num_inf_prep",
+    "en": "She sings like a bird",
+    "expected": "അവൾ ഒരു പറവപോലെ പാടുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 190,
+    "category": "num_inf_prep",
+    "en": "He walked with his friend",
+    "expected": "അവൻ അവന്റെ തോഴനുമായി നടന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 191,
+    "category": "num_inf_prep",
+    "en": "She wrote by hand",
+    "expected": "അവൾ കൈയാൽ എഴുതി",
+    "mode": "exact"
+  },
+  {
+    "id": 192,
+    "category": "num_inf_prep",
+    "en": "We walked through the forest",
+    "expected": "നമ്മൾ കാട്ടിലൂടെ നടന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 193,
+    "category": "num_inf_prep",
+    "en": "The child sits under the tree",
+    "expected": "കുട്ടി മരത്തിനടിയിൽ ഇരിക്കുന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 194,
+    "category": "num_inf_prep",
+    "en": "He stood near the river",
+    "expected": "അവൻ പുഴയ്ക്കടുത്ത് നിന്നു",
+    "mode": "exact"
+  },
+  {
+    "id": 195,
+    "category": "num_inf_prep",
+    "en": "She spoke about the book",
+    "expected": "അവൾ ചുവടിയെക്കുറിച്ച് പറഞ്ഞു",
+    "mode": "exact"
+  },
+  {
+    "id": 196,
+    "category": "num_inf_prep",
+    "en": "four birds",
+    "expected": "നാല് പറവ",
+    "mode": "exact"
+  },
+  {
+    "id": 197,
+    "category": "num_inf_prep",
+    "en": "He and she came",
+    "expected": "വന്നു",
+    "mode": "contains"
+  },
+  {
+    "id": 198,
+    "category": "cond_neg_modal",
+    "en": "If she knows the truth, she will speak",
+    "expected": "പറയും",
+    "mode": "contains"
+  },
+  {
+    "id": 199,
+    "category": "questions",
+    "en": "Did you give him water?",
+    "expected": "കൊടുത്തോ?",
+    "mode": "contains"
+  },
+  {
+    "id": 200,
+    "category": "copula_exist",
+    "en": "The mountain is big",
+    "expected": "മല വലിയതാണ്",
+    "mode": "exact"
+  }
+]
