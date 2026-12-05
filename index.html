@@ -115,7 +115,7 @@
 
     <!-- Annotated Pacha Malayalam Output -->
     <div class="bg-white border-b sm:border border-[#d5e0da] flex-1 flex flex-col">
-      <div id="cat-output-box" class="min-h-[180px] sm:min-h-[220px] px-3.5 py-3.5 text-[17px] leading-loose whitespace-pre-wrap break-words flex-1"></div>
+      <div id="cat-output-box" class="min-h-[180px] sm:min-h-[220px] px-3.5 py-3.5 text-[17px] leading-loose whitespace-pre-wrap flex-1" style="overflow-wrap: anywhere; word-break: keep-all;"></div>
       <div class="border-t border-[#e8f0ec] px-3.5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#526a63] bg-[#fafcfb]">
         <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-[#dcfce7] border border-[#16a34a]"></span>Translated</span>
@@ -1660,28 +1660,31 @@
         const hasEnAliases = cols.includes('en_aliases');
         const hasIsNative = cols.includes('is_native');
         const hasIsAbusive = cols.includes('is_abusive');
+        const hasVerbRoot = cols.includes('verb_root');
         const hasVerbPast = cols.includes('verb_past');
+        const hasTgtVerbRoot = cols.includes('tgt_verb_root');
+        const hasTgtVerbPast = cols.includes('tgt_verb_past');
         const hasIsRoot = cols.includes('is_root');
-        const hasCaseOvr = cols.includes('case_overrides_json') || cols.includes('custom_cases_json');
-        const caseCol = cols.includes('case_overrides_json') ? 'case_overrides_json' : (cols.includes('custom_cases_json') ? 'custom_cases_json' : "''");
+        const caseCol = cols.includes('custom_cases_json') ? 'custom_cases_json' : (cols.includes('case_overrides_json') ? 'case_overrides_json' : "'{}'");
 
         const q = `SELECT id, src, src_iso, tgt_json, tgt_iso_json, pos, origin, is_gendered, r_sandhi, notes,
-          ${hasIsRoot ? 'is_root' : '0'}, ${hasVerbPast ? 'verb_past' : "''"}, ${hasCaseOvr ? caseCol : "'{}'"},
+          ${hasIsRoot ? 'is_root' : '0'}, ${hasVerbRoot ? 'verb_root' : "''"}, ${hasVerbPast ? 'verb_past' : "''"},
+          ${hasTgtVerbRoot ? 'tgt_verb_root' : "''"}, ${hasTgtVerbPast ? 'tgt_verb_past' : "''"}, ${caseCol},
           ${hasIsAbusive ? 'is_abusive' : '0'}, ${hasIsNative ? 'is_native' : '0'}, ${hasEnAliases ? 'en_aliases' : "''"}
           FROM lexicon`;
         const lexRes = db.exec(q);
         if (lexRes.length) {
           for (const row of lexRes[0].values) {
-            let tgt = [], tgtIso = [], caseOverrides = {};
+            let tgt = [], tgtIso = [], customCases = {};
             try { tgt = JSON.parse(row[3] || '[]'); } catch (e) {}
             try { tgtIso = JSON.parse(row[4] || '[]'); } catch (e) {}
-            try { caseOverrides = JSON.parse(row[12] || '{}'); } catch (e) {}
-            const srcStr = String(row[1] || '');
+            try { customCases = JSON.parse(row[15] || '{}'); } catch (e) {}
+            const srcStr = normalizeMalayalam(String(row[1] || '').trim());
             const isEn = /^[a-zA-Z0-9\s\-']+$/.test(srcStr);
             state.lexicon.push({
               id: String(row[0]),
               src: srcStr,
-              srcIso: isEn ? srcStr.toLowerCase() : (row[2] || mlToIso(srcStr)),
+              srcIso: isEn ? srcStr.toLowerCase() : mlToIso(srcStr),
               tgt,
               tgtIso: tgtIso.length ? tgtIso : tgt.map(mlToIso),
               pos: row[5] || 'നാമം',
@@ -1690,23 +1693,28 @@
               rSandhi: row[8] || 'ril',
               notes: row[9] || '',
               isRoot: !!row[10],
-              verbPast: row[11] || '',
-              caseOverrides,
-              isAbusive: !!row[13],
-              isNative: !!row[14],
-              enAliases: row[15] || ''
+              verbRoot: row[11] || '',
+              verbPast: row[12] || '',
+              tgtVerbRoot: row[13] || '',
+              tgtVerbPast: row[14] || '',
+              customCases,
+              isAbusive: !!row[16],
+              isNative: !!row[17] || row[6] === 'Native / Dravidian' || row[6] === 'Malayalam',
+              enAliases: row[18] || ''
             });
           }
         }
       } catch (e) {}
 
-      state.suffixRules = [];
+      state.suffixRules = SEED_SUFFIX_RULES.map(r => ({ ...r }));
       try {
         const srRes = db.exec('SELECT id, src_suffix, case_type, notes FROM suffix_rules ORDER BY LENGTH(src_suffix) DESC, rowid ASC');
         if (srRes.length) {
+          const bySuf = new Map(state.suffixRules.map(r => [r.src_suffix, r]));
           for (const r of srRes[0].values) {
-            state.suffixRules.push({ id: String(r[0]), src_suffix: String(r[1]), case_type: String(r[2]), notes: String(r[3] || '') });
+            bySuf.set(String(r[1]), { id: String(r[0]), src_suffix: String(r[1]), case_type: String(r[2]), notes: String(r[3] || '') });
           }
+          state.suffixRules = Array.from(bySuf.values()).sort((a, b) => b.src_suffix.length - a.src_suffix.length);
         }
       } catch (e) {}
 
@@ -1765,6 +1773,8 @@
       for (const e of ENGLISH_SEED_LEXICON) {
         state.lexicon.push({ ...e, srcIso: e.src.toLowerCase(), tgtIso: e.tgt.map(mlToIso) });
       }
+      state.suffixRules = SEED_SUFFIX_RULES.map(r => ({ ...r }));
+      state.overrides = SEED_OVERRIDES.map(o => ({ ...o, src_iso: mlToIso(o.src_form), tgt_iso: o.tgt_forms.map(mlToIso), isUser: false }));
       rebuildEnglishIndex();
       setDbDot(`${state.lexicon.length} · Built-in`, false);
     }
@@ -1931,6 +1941,59 @@
       }
       return lookupIsoTokenNoOverride(wordIso);
     }
+    function vowelSignFamily(v) {
+      if (v === 'a' || v === 'ā') return 'A';
+      if (v === 'i' || v === 'ī') return 'I';
+      if (v === 'u' || v === 'ū' || v === 'ŭ') return 'U';
+      if (v === 'e' || v === 'ē' || v === 'ai') return 'E';
+      if (v === 'o' || v === 'ō' || v === 'au') return 'O';
+      if (v === 'r̥' || v === 'r̥̄') return 'R';
+      return v;
+    }
+    function splitIsoConsonantsAndVowels(iso) {
+      const VOWEL_RE = /r̥̄|r̥|ai|au|[aāiīuūŭeēoō]/g;
+      const cons = [];
+      const vows = [];
+      let last = 0, m;
+      while ((m = VOWEL_RE.exec(iso)) !== null) {
+        cons.push(iso.slice(last, m.index));
+        vows.push(m[0]);
+        last = m.index + m[0].length;
+      }
+      cons.push(iso.slice(last));
+      return { cons, vows };
+    }
+    function vowelSignMistakeDist(a, b) {
+      if (!a || !b || a === b) return 0;
+      const sa = splitIsoConsonantsAndVowels(a);
+      const sb = splitIsoConsonantsAndVowels(b);
+      if (sa.cons.length !== sb.cons.length || sa.vows.length !== sb.vows.length) return 99;
+      for (let i = 0; i < sa.cons.length; i++) {
+        if (sa.cons[i] !== sb.cons[i]) return 99;
+      }
+      let diffs = 0;
+      for (let i = 0; i < sa.vows.length; i++) {
+        if (sa.vows[i] !== sb.vows[i]) {
+          if (vowelSignFamily(sa.vows[i]) !== vowelSignFamily(sb.vows[i])) return 99;
+          diffs++;
+          if (diffs > 2) return 99;
+        }
+      }
+      return diffs;
+    }
+    function deriveSimplePastFromInfIso(infIso) {
+      if (!infIso) return '';
+      if (infIso.endsWith('ikkuka') || infIso.endsWith('ykkuka') || infIso.endsWith('kkuka')) return infIso.slice(0, -5) + 'ccu';
+      if (infIso.endsWith('uka')) return infIso.slice(0, -3) + 'i';
+      return infIso;
+    }
+    function derivePastAdjIso(p) {
+      if (!p) return '';
+      if (p.endsWith('ōyi') || p.endsWith('āyi')) return p.slice(0, -1) + 'a';
+      if (p.endsWith('i')) return p + 'ya';
+      if (p.endsWith('u') || p.endsWith('ŭ')) return p.slice(0, -1) + 'a';
+      return p + 'a';
+    }
     function lookupIsoTokenNoOverride(wordIso) {
       // 1. Exact lexicon match in ISO (or verb past / verb root match)
       const altHalfU = wordIso.endsWith('u') ? (wordIso.slice(0, -1) + 'ŭ') : '';
@@ -1947,14 +2010,56 @@
           }
         }
       }
-      const pastMatch = state.lexicon.find(e => e.verbPast && e.verbPast.split(',').some(p => p.trim() && mlToIso(normalizeMalayalam(p.trim())) === wordIso));
+      const stripFinalU = s => (s && (s.endsWith('u') || s.endsWith('ŭ'))) ? s.slice(0, -1) : s;
+      const pastMatch = state.lexicon.find(e => e.verbPast && e.verbPast.split(',').some(p => {
+        const pIso = p.trim() ? mlToIso(normalizeMalayalam(p.trim())) : '';
+        if (!pIso) return false;
+        if (pIso === wordIso) return true;
+        if ((pIso.endsWith('u') || pIso.endsWith('ŭ')) && (wordIso.endsWith('u') || wordIso.endsWith('ŭ'))) {
+          return stripFinalU(pIso) === stripFinalU(wordIso);
+        }
+        return false;
+      }));
       if (pastMatch) {
-        return { isOverride: false, entry: pastMatch, caseChain: [], caseType: 'verb_past', srcSuffix: '' };
+        const uForm = wordIso.endsWith('ŭ') ? 'ŭ' : (wordIso.endsWith('u') ? 'u' : '');
+        return { isOverride: false, entry: pastMatch, caseChain: [], caseType: 'verb_past', srcSuffix: uForm };
       }
+      // 1a. Verbal adjective (പേരെച്ചം / past relative participle) detection from simple past (u/ŭ -> a, i -> iya, ōyi/āyi -> ōya/āya)
+      const VERB_ADJ_TAIL_RE = /^(vanmār|vaḷumār|vaḷmār|van|vaḷ|var|tukaḷ|tukoṇṭŭ|tināl|tāṇŭ|tāyi|tāyirunnu|tilla|tŭ|tu|va)$/;
+      let bestAdjMatch = null;
+      let bestAdjLen = -1;
+      for (const e of state.lexicon) {
+        const pastCands = [];
+        if (e.verbPast) {
+          e.verbPast.split(',').forEach(p => {
+            const pIso = p.trim() ? mlToIso(normalizeMalayalam(p.trim())) : '';
+            if (pIso) pastCands.push(pIso);
+          });
+        }
+        if ((e.pos === 'ക്രിയ' || (e.srcIso && e.srcIso.endsWith('ikkuka'))) && e.srcIso && e.srcIso.endsWith('uka') && !e.srcIso.includes(' ')) {
+          const derivedP = deriveSimplePastFromInfIso(e.srcIso);
+          if (derivedP && !pastCands.includes(derivedP)) pastCands.push(derivedP);
+        }
+        for (const pIso of pastCands) {
+          const adjIso = derivePastAdjIso(pIso);
+          if (!adjIso || adjIso.length <= bestAdjLen) continue;
+          if (wordIso === adjIso) {
+            bestAdjMatch = { isOverride: false, entry: e, caseChain: [], caseType: 'verb_adj', srcSuffix: '' };
+            bestAdjLen = adjIso.length;
+          } else if (wordIso.startsWith(adjIso) && wordIso.length > adjIso.length) {
+            const tail = wordIso.slice(adjIso.length);
+            if (VERB_ADJ_TAIL_RE.test(tail)) {
+              bestAdjMatch = { isOverride: false, entry: e, caseChain: [], caseType: 'verb_adj', srcSuffix: tail };
+              bestAdjLen = adjIso.length;
+            }
+          }
+        }
+      }
+      if (bestAdjMatch) return bestAdjMatch;
       // 1b. Verb root + valid verb suffix match (prevents false compound matches like akrami + nāḷukaḷ)
       const PERS_NOUN_END = '(vanmār|vaḷumār|vaḷmār|van|vaḷ|var|tukaḷ|tŭ|va)';
       const VALID_VERB_PAST_REST = new RegExp(
-        '^(ccukoṇṭirikkunna' + PERS_NOUN_END + '?|ccukoṇṭirunnu|ccukoṇṭirikkunnu|ccukoṇṭirikk|ccukoṇṭu|ccukoṇṭŭ|ccukoḷḷāṁ|ccatukoṇṭŭ|ccirikkunnu|ccirikkāṁ|ccirunnu|cciṭṭuṇṭŭ|cciṭṭillātta|cciṭṭilla|cciṭṭŭ|cciṭṭu|ccēkkāṁ|cceṅkil|ccillātta|ccilla|ccāluṁ|ccāl|ccuṁ|cca' + PERS_NOUN_END + '?|ccu|ppiccilla|ppiccŭ|ppiccu|ppicca|ppeṭuttiya|peṭuttiya|ppeṭṭa|peṭṭa|ṭṭilla|ṭilla|tilla|nilla|ṭṭillātta|ṭillātta|tillātta|nillātta|ṭṭu|ṭṭŭ|ṭṭa|ṭu|ṭŭ|ṭa|ttu|nnu|nna' + PERS_NOUN_END + '?|ññu|ñña|ññ|u?ttikkoṇṭŭ|ikkoṇṭŭ|ccikoṇṭŭ|u?ttiyatināl|iyatināl|ccatināl|u?ttiyilla|iyilla|cciyilla|u?ttiyiṭṭuṇṭŭ|iyiṭṭuṇṭŭ|u?ttiyiṭṭilla|iyiṭṭilla|u?ttittu|u?tti|u?ttu|u?tta|ikoṇṭŭ|iyatināl|iṭṭuṇṭŭ|iṭṭillātta|iṭṭilla|iṭṭŭ|iya|i$)'
+        '^(ccukoṇṭirikkunna' + PERS_NOUN_END + '?|ccukoṇṭirunnu|ccukoṇṭirikkunnu|ccukoṇṭirikk|ccukoṇṭu|ccukoṇṭŭ|ccukoḷḷāṁ|ccatukoṇṭŭ|ccirikkunnu|ccirikkāṁ|ccirunnu|cciṭṭuṇṭŭ|cciṭṭillātta|cciṭṭilla|cciṭṭŭ|cciṭṭu|ccēkkāṁ|cceṅkil|ccillātta|ccilla|ccāluṁ|ccāl|ccuṁ|cca' + PERS_NOUN_END + '?|ccŭ|ccu|ppiccilla|ppiccŭ|ppiccu|ppicca|ppeṭuttiya|peṭuttiya|ppeṭṭa|peṭṭa|ṭṭilla|ṭilla|tilla|nilla|ṭṭillātta|ṭillātta|tillātta|nillātta|ṭṭu|ṭṭŭ|ṭṭa|ṭu|ṭŭ|ṭa|ttŭ|ttu|tŭ|tu|nnŭ|nnu|nna' + PERS_NOUN_END + '?|ññŭ|ññu|ñña|ññ|ṟṟŭ|ṟṟu|ṟṟa|u?ttikkoṇṭŭ|ikkoṇṭŭ|ccikoṇṭŭ|u?ttiyatināl|iyatināl|ccatināl|u?ttiyilla|iyilla|cciyilla|u?ttiyiṭṭuṇṭŭ|iyiṭṭuṇṭŭ|u?ttiyiṭṭilla|iyiṭṭilla|u?ttittu|u?tti|u?ttu|u?tta|ikoṇṭŭ|iyatināl|iṭṭuṇṭŭ|iṭṭillātta|iṭṭilla|iṭṭŭ|iya|i$)'
       );
       const VALID_VERB_PRES_REST = new RegExp(
         '^(ppeṭuttēṇṭatallātta|peṭuttēṇṭatallātta|ppeṭuttēṇṭa|peṭuttēṇṭa|ppeṭuttātta|peṭuttātta|' +
@@ -1975,9 +2080,11 @@
       for (const e of state.lexicon) {
         const rCands = [];
         if (e.verbRoot) {
-          const r = mlToIso(normalizeMalayalam(e.verbRoot.replace(/-+$/, ''))).replace(/[ŭu]$/, '');
-          if (r) rCands.push(r);
-        } else if (e.pos === 'ക്രിയ' && e.srcIso && e.srcIso.endsWith('uka')) {
+          e.verbRoot.split(',').forEach(vr => {
+            const r = mlToIso(normalizeMalayalam(vr.trim().replace(/-+$/, ''))).replace(/[ŭu]$/, '');
+            if (r) rCands.push(r);
+          });
+        } else if ((e.pos === 'ക്രിയ' || (e.srcIso && e.srcIso.endsWith('uka'))) && e.srcIso && e.srcIso.endsWith('uka') && !e.srcIso.includes(' ')) {
           const base = e.srcIso.replace(/(ykkuka|kkuka|uka)$/, '');
           if (base) rCands.push(base);
           if (e.srcIso.endsWith('kkuka')) {
@@ -2181,14 +2288,51 @@
           };
         }
       }
-      // 4. Fuzzy / spelling-variant fallback (Damerau-Levenshtein <= 1 for len 4..7, <= 2 for len >= 8)
+      // 3b. Atomic Malayalam agglutinative suffix/auxiliary tail peeler (handles infinite suffix chains like
+      //     noun+plural+uṇṭāyirunnu / uṇṭāyirikkāṁ / uṇṭāyirunnirikkāṁ / uṇṭāyēkkāṁ, verb+uṁ+āyirunnu, loc+uṇṭŭ, etc.)
+      if (!lookupIsoTokenNoOverride._atomicDepth) lookupIsoTokenNoOverride._atomicDepth = 0;
+      if (lookupIsoTokenNoOverride._atomicDepth < 2 && wordIso.length >= 6) {
+        const ATOMIC_TAIL_RE = /^(uṇṭ(?:āyirunnirikkāṁ|āyirikkumāyirunnu|āyirunnilla|āyirikkāṁ|āyirikkunnu|āyirikkunna|āyirunnu|āyirunna|āyēkkāṁ|āyiṭṭuṇṭŭ|āyiṭṭilla|āyitt|āyi|ākuṁ|ākāṁ|ākilla|ākunnu|ākunna|eṅkiluṁ|eṅkil|ennŭ|enna|allō|alla|ē|ō|ŭ|u)|āyir(?:unnirikkāṁ|ikkumāyirunnu|unnilla|ikkāṁ|ikkunnu|ikkunna|unnu|unna|ēkkāṁ)|āyēkkāṁ|āyiṭṭuṇṭŭ|āyiṭṭilla|ākuṁ|ākāṁ|ākilla|āṇ(?:eṅkiluṁ|eṅkil|ennŭ|allō|ē|ō|ŭ|u)|illāyir(?:unnirikkāṁ|ikkāṁ|unnu|unna)|illāyēkkāṁ|illātta|illāte|illeṅkiluṁ|illeṅkil|illennŭ|illē|illō|illa|allāyir(?:unnirikkāṁ|ikkāṁ|unnu|unna)|allāyēkkāṁ|allātta|allāte|alleṅkiluṁ|alleṅkil|allē|allō|alla|irunnirikkāṁ|irikkumāyirunnu|irikkāṁ|irikkunnu|irikkunna|irunnu|irunna|ēkkāṁ|koṇṭirikkunnu|koṇṭirunnu|koṇṭŭ|koḷḷāṁ|mātraṁ|mātramē|mātramalla|pōluṁ|pōle|kūṭi|kūṭe|tōṟuṁ|eṅkiluṁ|eṅkil|ennŭ|enna|ennāl|ennāluṁ|āluṁ|uṁ|ē|ō)$/;
+        lookupIsoTokenNoOverride._atomicDepth++;
+        try {
+          for (let split = 3; split < wordIso.length; split++) {
+            const tail = wordIso.slice(split);
+            if (!ATOMIC_TAIL_RE.test(tail)) continue;
+            const rawBase = wordIso.slice(0, split);
+            const tailStartsVowel = /^[aāiīuūeēoō]/.test(tail);
+            const baseCands = [rawBase];
+            if (tailStartsVowel) {
+              if (rawBase.endsWith('m')) baseCands.push(rawBase.slice(0, -1) + 'ṁ');
+              if (rawBase.endsWith('y') || rawBase.endsWith('v')) baseCands.push(rawBase.slice(0, -1));
+              if (!/[aāiīuūeēoōŭṁ]$/.test(rawBase)) baseCands.push(rawBase + 'ŭ', rawBase + 'u');
+            }
+            for (const bc of baseCands) {
+              if (!bc || bc.length < 2 || bc === wordIso) continue;
+              const prevFuzzy = lookupIsoTokenNoOverride._inFuzzy;
+              lookupIsoTokenNoOverride._inFuzzy = true;
+              const inner = lookupIsoTokenNoOverride(bc);
+              lookupIsoTokenNoOverride._inFuzzy = prevFuzzy;
+              if (inner && !inner.isFuzzy) {
+                const combinedTail = inner.atomicTailIso ? joinIsoWithAtomicTail(inner.atomicTailIso, tail) : tail;
+                return {
+                  ...inner,
+                  atomicTailIso: combinedTail,
+                  caseType: inner.caseType ? (inner.caseType + '+atomic') : 'atomic'
+                };
+              }
+            }
+          }
+        } finally {
+          lookupIsoTokenNoOverride._atomicDepth--;
+        }
+      }
+      // 4. Vowel-sign-only spelling-variant fallback (strictly same consonant skeleton, only vowel sign length/diacritic mistakes)
       if (!lookupIsoTokenNoOverride._inFuzzy && wordIso.length >= 4) {
-        const maxD = wordIso.length >= 8 ? 2 : 1;
         let bestFuzzy = null;
-        let bestD = maxD + 1;
+        let bestD = 3;
         for (const e of state.lexicon) {
           if (!e.srcIso || e.srcIso.length < 3 || e.srcIso.includes(' ')) continue;
-          const d = isoEditDist(wordIso, e.srcIso, maxD);
+          const d = vowelSignMistakeDist(wordIso, e.srcIso);
           if (d > 0 && d < bestD) {
             bestD = d;
             bestFuzzy = e;
@@ -2244,6 +2388,24 @@
             match: { isOverride: false, entry, caseChain: [], caseType: '', srcSuffix: '' }
           };
         }
+        // Phrase explicit verbPast / verbal adjective match
+        if (entry.verbPast) {
+          const vpList = entry.verbPast.split(',').map(p => p.trim()).filter(Boolean);
+          for (const vp of vpList) {
+            const vpIso = mlToIso(normalizeMalayalam(vp));
+            if (spanIso === vpIso || ((vpIso.endsWith('u') || vpIso.endsWith('ŭ')) && (spanIso.endsWith('u') || spanIso.endsWith('ŭ')) && vpIso.slice(0, -1) === spanIso.slice(0, -1))) {
+              const uForm = spanIso.endsWith('ŭ') ? 'ŭ' : (spanIso.endsWith('u') ? 'u' : '');
+              return { endIdx: wordIndices[n - 1], raw: spanRaw, srcIso: spanIso, match: { isOverride: false, entry, caseChain: [], caseType: 'verb_past', srcSuffix: uForm } };
+            }
+            const vpAdjIso = derivePastAdjIso(vpIso);
+            if (vpAdjIso && spanIso === vpAdjIso) {
+              return { endIdx: wordIndices[n - 1], raw: spanRaw, srcIso: spanIso, match: { isOverride: false, entry, caseChain: [], caseType: 'verb_adj', srcSuffix: '' } };
+            }
+            if (vpAdjIso && spanIso.startsWith(vpAdjIso) && /^(vanmār|vaḷumār|vaḷmār|van|vaḷ|var|tukaḷ|tukoṇṭŭ|tināl|tŭ|tu|va)$/.test(spanIso.slice(vpAdjIso.length))) {
+              return { endIdx: wordIndices[n - 1], raw: spanRaw, srcIso: spanIso, match: { isOverride: false, entry, caseChain: [], caseType: 'verb_adj', srcSuffix: spanIso.slice(vpAdjIso.length) } };
+            }
+          }
+        }
 
         // Prefix words match exactly + final word matches with verb inflection or case/plural suffix
         const prefixMatch = entryWords.slice(0, n - 1).every((ew, wi) => mlToIso(ew) === mlToIso(spanWords[wi]));
@@ -2251,7 +2413,7 @@
           const lastEntryIso = mlToIso(entryWords[n - 1]);
           const lastSpanIso = mlToIso(spanWords[n - 1]);
           const tempEntry = { ...entry, src: entryWords[n - 1], srcIso: lastEntryIso };
-          if (entry.pos === 'ക്രിയ' && lastEntryIso.endsWith('uka')) {
+          if ((entry.pos === 'ക്രിയ' || lastEntryIso.endsWith('uka')) && lastEntryIso.endsWith('uka')) {
             const vBase = (lastEntryIso === 'ceyyuka') ? 'cey' : lastEntryIso.replace(/(ykkuka|kkuka|uka)$/, '');
             if (lastSpanIso.startsWith(vBase) && lastSpanIso.length > vBase.length) {
               let vRest = lastSpanIso.slice(vBase.length);
@@ -2341,12 +2503,32 @@
       return {};
     }
 
+    function joinIsoWithAtomicTail(targetIso, tailIso, isVerbPast = false) {
+      if (!tailIso) return targetIso;
+      if (!targetIso) return tailIso;
+      const tailVowel = /^[aāiīuūeēoō]/.test(tailIso);
+      if (!tailVowel) return targetIso + tailIso;
+      if (targetIso.endsWith('ṁ')) return targetIso.slice(0, -1) + 'm' + tailIso;
+      if (targetIso.endsWith('ŭ')) return targetIso.slice(0, -1) + tailIso;
+      if ((isVerbPast || /(unnu|irunnu|ccu|ṭṭu|ttu|nnu|ññu|ṟṟu)$/.test(targetIso)) && targetIso.endsWith('u')) return targetIso.slice(0, -1) + tailIso;
+      if (/[aāiīeē]$/.test(targetIso) || targetIso.endsWith('ai')) return targetIso + 'y' + tailIso;
+      if (/[uūoō]$/.test(targetIso) || targetIso.endsWith('au')) return targetIso + 'v' + tailIso;
+      return targetIso + tailIso;
+    }
     function inflectEntryAltIso(entry, altIdx, match, baseTgtIso) {
+      if (match && match.atomicTailIso) {
+        const innerMatch = { ...match, atomicTailIso: '', caseType: (match.caseType || '').replace(/\+atomic$/, '').replace(/^atomic$/, '') };
+        const innerOut = inflectEntryAltIso(entry, altIdx, innerMatch, baseTgtIso);
+        const isVP = innerMatch.caseType === 'verb_past' || innerMatch.caseType === 'verb_root_past';
+        return joinIsoWithAtomicTail(innerOut, match.atomicTailIso, isVP);
+      }
       if (match.isCompound && match.compound) {
-        const lIso = match.leftLex ? (match.leftLex.tgtIso[altIdx] || match.leftLex.tgtIso[0]) : match.compound.rawLeft;
+        const lIso = (match.leftLex && match.leftLex.tgtIso && match.leftLex.tgtIso.length)
+          ? (match.leftLex.tgtIso[altIdx] || match.leftLex.tgtIso[0])
+          : match.compound.rawLeft;
         const lJoin = (lIso.endsWith('aṁ') || lIso.endsWith('am')) ? lIso.slice(0, -1) : lIso.replace(/ŭ$/, '');
         let rIso = match.compound.rightIso;
-        if (match.rightLex) {
+        if (match.rightLex && match.rightLex.tgtIso && match.rightLex.tgtIso.length) {
           const rBase = match.rightLex.tgtIso[0];
           rIso = applyCaseSandhiChainIso(rBase, match.rightLex.chain, { pos: match.rightLex.entry.pos, isGendered: match.rightLex.entry.isGendered, rSandhi: match.rightLex.entry.rSandhi });
         }
@@ -2369,23 +2551,33 @@
       const derivedStem = baseTgtIso.replace(/(kkuka|ykkuka|uka|ŭ|u)$/, '');
       const tgtRootIso = altRootRaw ? mlToIso(normalizeMalayalam(altRootRaw)) : derivedStem;
 
+      const matchFinalU = (isoForm, wantU) => {
+        if (!isoForm || !wantU) return isoForm;
+        if (wantU === 'ŭ' && isoForm.endsWith('u')) return isoForm.slice(0, -1) + 'ŭ';
+        if (wantU === 'u' && isoForm.endsWith('ŭ')) return isoForm.slice(0, -1) + 'u';
+        return isoForm;
+      };
       if (match.caseType === 'verb_past') {
-        if (tgtPastIso) return tgtPastIso;
-        if (baseTgtIso.endsWith('uka')) return baseTgtIso.slice(0, -3) + 'i';
-        return baseTgtIso;
+        const effP = tgtPastIso || deriveSimplePastFromInfIso(baseTgtIso) || baseTgtIso;
+        return matchFinalU(effP, match.srcSuffix);
+      }
+      if (match.caseType === 'verb_adj') {
+        const effPast = tgtPastIso || deriveSimplePastFromInfIso(baseTgtIso) || baseTgtIso;
+        return derivePastAdjIso(effPast) + (match.srcSuffix || '');
       }
       if (match.caseType === 'verb_root_past' || match.caseType === 'verb_root_pres') {
         const rest = match.srcSuffix || '';
         if (match.caseType === 'verb_root_past') {
-          const effPast = tgtPastIso || (baseTgtIso.endsWith('uka') ? (baseTgtIso.slice(0, -3) + 'i') : baseTgtIso);
+          const effPast = tgtPastIso || deriveSimplePastFromInfIso(baseTgtIso) || baseTgtIso;
           const toPastAdj = p => {
             if (p.endsWith('ōyi') || p.endsWith('āyi')) return p.slice(0, -1) + 'a';
             if (p.endsWith('i')) return p + 'ya';
             if (p.endsWith('u') || p.endsWith('ŭ')) return p.slice(0, -1) + 'a';
             return p + 'a';
           };
-          if (rest === 'ccŭ' || rest === 'tŭ') return effPast.endsWith('u') ? (effPast.slice(0, -1) + 'ŭ') : effPast;
-          if (/^(ccu|ppiccu|i)$/.test(rest)) return effPast;
+          if (/^(ccŭ|tŭ|ttŭ|nnŭ|ññŭ|ṭṭŭ|ṭŭ|ṟṟŭ)$/.test(rest)) return matchFinalU(effPast, 'ŭ');
+          if (/^(ccu|tu|ttu|nnu|ññu|ṭṭu|ṭu|ṟṟu|ppiccu)$/.test(rest)) return matchFinalU(effPast, 'u');
+          if (rest === 'i') return effPast;
           if (rest === 'ppiccŭ') {
             let cStem = (derivedStem || tgtRootIso).replace(/ŭ$/, '').replace(/u$/, '').replace(/y?kk$/, '');
             return cStem + 'ppiccŭ';
@@ -2421,8 +2613,9 @@
             if (effPast.endsWith('u') || effPast.endsWith('ŭ')) return effPast.slice(0, -1) + uTail; // vann + ukoṇṭ...
             return effPast + uTail;
           }
-          if (rest.startsWith('cca') && rest !== 'ccatukoṇṭŭ') {
-            return toPastAdj(effPast) + rest.slice(3); // ചെയ്തവൻ -> വന്നവൻ / കയ്യേറിയവൻ
+          const adjRestM = rest.match(/^(cca|tta|nna|ñña|ṭṭa|ṭa|ta|iya)(vanmār|vaḷumār|vaḷmār|van|vaḷ|var|tukaḷ|tukoṇṭŭ|tināl|tŭ|tu|va)?$/);
+          if (adjRestM && rest !== 'ccatukoṇṭŭ') {
+            return toPastAdj(effPast) + (adjRestM[2] || '');
           }
           if (rest === 'ccatukoṇṭŭ') {
             return toPastAdj(effPast) + 'tukoṇṭŭ';
@@ -2741,14 +2934,14 @@
         return null;
       },
       suggestForUnknown(srcKey, isEnglish = false) {
-        if (!srcKey || srcKey.length < 3) return null;
+        if (!srcKey || srcKey.length < 4) return null;
         let best = null, bestD = 3;
         for (const e of state.lexicon) {
           if (!e.srcIso || e.srcIso.includes(' ')) continue;
           const entryIsEn = /^[a-z0-9\-']+$/.test(e.srcIso);
           if (isEnglish !== entryIsEn) continue;
-          const d = isoEditDist(srcKey, e.srcIso, 2);
-          if (d < bestD) { bestD = d; best = e; }
+          const d = isEnglish ? isoEditDist(srcKey, e.srcIso, 1) : vowelSignMistakeDist(srcKey, e.srcIso);
+          if (d > 0 && d < bestD) { bestD = d; best = e; }
         }
         return best ? { src: best.src, tgt: (best.tgt || [])[0] || '', dist: bestD } : null;
       },
@@ -2792,6 +2985,20 @@
     }
 
     function translateSegmentTokens(segInput, baseIdx = 0) {
+      // Exact full-sentence / long-segment TM match first
+      const segNormTm = normalizeForTm(segInput);
+      if (segNormTm && segNormTm.includes(' ') && PachaTinyLM.tmSegments && PachaTinyLM.tmSegments.length) {
+        const exactSeg = PachaTinyLM.tmSegments.find(s => s.srcNorm === segNormTm && s.tgt);
+        if (exactSeg) {
+          const altKey = `tok_${baseIdx}_tmseg`;
+          const outMl = state.tokenEdits[altKey] || exactSeg.tgt;
+          return [{
+            type: 'translated', raw: segInput, srcIso: mlToIso(segInput),
+            outIso: mlToIso(outMl), out: outMl, altKey, altIdx: 0, alts: [exactSeg.tgt],
+            lang: 'ml', via: 'tm_exact', confidence: 100, idx: baseIdx
+          }];
+        }
+      }
       const rawTokens = segInput.split(/(\s+|[.,!?;:"'()—–\-]+)/);
       const result = [];
       const topicIsos = rawTokens
@@ -2846,22 +3053,33 @@
 
         const srcIso = mlToIso(tok);
         let phraseHit = matchPhraseAt(rawTokens, idx);
-        if (phraseHit) {
-          const e = phraseHit.entry;
-          const altKey = `tok_${baseIdx + result.length}_${srcIso}`;
-          const altIdx = state.selectedAlts[altKey] ?? PachaTinyLM.bestAltIdx(prevKey, nextKey, e, topicIsos);
-          const baseTgtIso = (e.tgtIso || [])[altIdx] || (e.tgtIso || [])[0] || srcIso;
-          const outMl = state.tokenEdits[altKey] || isoToMl(inflectEntryAltIso(e, altIdx, phraseHit, baseTgtIso));
-          const alts = (e.tgtIso || []).map((ti, i2) => isoToMl(inflectEntryAltIso(e, i2, phraseHit, ti)));
-          result.push({ type: e.isAbusive ? 'abusive' : (e.isNative ? 'native' : 'translated'), raw: phraseHit.rawPhrase, srcIso, outIso: mlToIso(outMl), out: outMl, entry: e, altKey, alts, lang: 'ml', idx: baseIdx + result.length });
+        if (phraseHit && phraseHit.match && phraseHit.match.entry) {
+          const pm = phraseHit.match;
+          const e = pm.entry;
+          const pRaw = phraseHit.raw || tok;
+          const pIso = phraseHit.srcIso || srcIso;
+          const altKey = `tok_${baseIdx + result.length}_${pIso}`;
+          const hasTgt = Array.isArray(e.tgtIso) && e.tgtIso.length > 0;
+          const altIdx = hasTgt ? (state.selectedAlts[altKey] ?? PachaTinyLM.bestAltIdx(prevKey, nextKey, e, topicIsos)) : 0;
+          const baseTgtIso = hasTgt ? ((e.tgtIso || [])[altIdx] || (e.tgtIso || [])[0] || pIso) : pIso;
+          const outMl = state.tokenEdits[altKey] || (hasTgt ? isoToMl(inflectEntryAltIso(e, altIdx, pm, baseTgtIso)) : pRaw);
+          let alts = hasTgt ? (e.tgtIso || []).map((ti, i2) => isoToMl(inflectEntryAltIso(e, i2, pm, ti))) : [];
+          if ((pm.caseType === 'verb_past' || pm.caseType === 'verb_adj' || pm.caseType === 'verb_root_past') && e.tgtVerbPast) {
+            e.tgtVerbPast.split(',').map(p => normalizeMalayalam(p.trim())).filter(Boolean).forEach((ep, epi) => {
+              const infEp = isoToMl(inflectEntryAltIso({ ...e, tgtVerbPast: ep }, 0, pm, (e.tgtIso || [])[epi] || (e.tgtIso || [])[0] || pIso));
+              if (infEp && !alts.includes(infEp)) alts.push(infEp);
+            });
+          }
+          result.push({ type: e.isAbusive ? 'abusive' : (e.isNative ? 'native' : 'translated'), raw: pRaw, srcIso: pIso, outIso: mlToIso(outMl), out: outMl, entry: e, match: pm, altKey, alts, lang: 'ml', idx: baseIdx + result.length });
           idx = phraseHit.endIdx;
           continue;
         }
 
+        // Longest-first trained parallel phrase memory (up to 6 words)
         let tmPhraseOut = null, tmPhraseEnd = idx, tmPhraseRaw = tok;
         {
           let pIsos = [srcIso], pEnd = idx;
-          for (let j = idx + 1; j < rawTokens.length && pIsos.length < 4; j++) {
+          for (let j = idx + 1; j < rawTokens.length && pIsos.length < 6; j++) {
             const tk2 = rawTokens[j];
             if (!tk2 || /^\s+$/.test(tk2)) continue;
             if (/^[.,!?;:"'()—–\-]+$/.test(tk2)) break;
@@ -2889,16 +3107,23 @@
             continue;
           }
           const e = match.entry;
-          if (e.pos === 'സംജ്ഞാനാമം') {
+          if (e.pos === 'പേര്' || e.pos === 'സംജ്ഞാനാമം') {
             const outMl = state.tokenEdits[altKey] || tok;
             result.push({ type: 'name', raw: tok, srcIso, outIso: mlToIso(outMl), out: outMl, entry: e, altKey, alts: e.tgt || [], lang: 'ml', idx: baseIdx + result.length });
             continue;
           }
-          const altIdx = state.selectedAlts[altKey] ?? PachaTinyLM.bestAltIdx(prevKey, nextKey, e, topicIsos);
-          const baseTgtIso = (e.tgtIso || [])[altIdx] || (e.tgtIso || [])[0] || srcIso;
-          const outMl = state.tokenEdits[altKey] || isoToMl(inflectEntryAltIso(e, altIdx, match, baseTgtIso));
-          const alts = (e.tgtIso || []).map((ti, i2) => isoToMl(inflectEntryAltIso(e, i2, match, ti)));
-          result.push({ type: e.isAbusive ? 'abusive' : (e.isNative ? 'native' : 'translated'), raw: tok, srcIso, outIso: mlToIso(outMl), out: outMl, entry: e, altKey, alts, lang: 'ml', idx: baseIdx + result.length });
+          const hasTgt = Array.isArray(e.tgtIso) && e.tgtIso.length > 0;
+          const altIdx = hasTgt ? (state.selectedAlts[altKey] ?? PachaTinyLM.bestAltIdx(prevKey, nextKey, e, topicIsos)) : 0;
+          const baseTgtIso = hasTgt ? ((e.tgtIso || [])[altIdx] || (e.tgtIso || [])[0] || srcIso) : srcIso;
+          const outMl = state.tokenEdits[altKey] || (hasTgt ? isoToMl(inflectEntryAltIso(e, altIdx, match, baseTgtIso)) : tok);
+          let alts = hasTgt ? (e.tgtIso || []).map((ti, i2) => isoToMl(inflectEntryAltIso(e, i2, match, ti))) : [];
+          if ((match.caseType === 'verb_past' || match.caseType === 'verb_adj' || match.caseType === 'verb_root_past') && e.tgtVerbPast) {
+            e.tgtVerbPast.split(',').map(p => normalizeMalayalam(p.trim())).filter(Boolean).forEach((ep, epi) => {
+              const infEp = isoToMl(inflectEntryAltIso({ ...e, tgtVerbPast: ep }, 0, match, (e.tgtIso || [])[epi] || (e.tgtIso || [])[0] || srcIso));
+              if (infEp && !alts.includes(infEp)) alts.push(infEp);
+            });
+          }
+          result.push({ type: e.isAbusive ? 'abusive' : (e.isNative ? 'native' : 'translated'), raw: tok, srcIso, outIso: mlToIso(outMl), out: outMl, entry: e, altKey, alts, reason: e.isAbusive ? (hasTgt ? 'Abusive word replaced' : 'Flagged as abusive word') : '', lang: 'ml', idx: baseIdx + result.length });
           continue;
         }
 
